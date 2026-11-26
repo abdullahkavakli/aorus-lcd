@@ -1,0 +1,72 @@
+2026-11-26 14:46:15 --- two-pass: ../media/badapple_full_2level.gif: payload 5242152 B, 2137 frames, 102 ms/frame, 20478 data chunks, 1280 sectors
+2026-11-26 14:46:15 chunks that would run as commands if the panel were not in upload mode: {'40 colour': [1, 6, 11, 16, 21, 26], 'ED': [2, 2075, 6452, 8258, 9988, 13898], 'AA save config': [3, 8, 13, 18, 23, 28], 'EB': [27, 1876, 4594, 6565, 8227, 14311], 'DF': [52, 2157, 7357], 'E5 mode': [77, 4184, 6397, 7359, 8251, 9693], 'F1 ERASE HEADER': [82, 1807, 6712, 14561, 17879], '01 redraw': [167, 185, 261, 309, 336, 343], '02 mode := text': [457, 487, 633, 775, 836, 952], 'D8': [1618, 3991, 6304, 8178, 11325, 13771], 'DE': [1645, 4154, 4773, 8493, 9080, 9947], 'E7 lcd on/off': [1716, 3881, 6279, 6562, 7360, 8062], 'E6 effect': [1721, 2096, 3846, 6440, 6451, 17769], '77 DEMO LATCH': [1723, 2708, 2801, 2872, 6129, 6277], 'E9': [1766, 2082, 8276, 13886, 13914, 14184], 'D7': [2131, 3002, 6436, 8655, 14111, 15246], 'E1 widgets': [2143, 4158, 6698, 6944, 8118, 13768], 'F2': [2219, 4208, 4613, 6165, 8440, 13944], 'E3 sensors': [2226, 5978, 6375, 6435, 6463, 13899], 'E8 I2C TIMEOUT': [3067, 5876, 9948, 14330], 'FA': [3980, 5028, 6713, 6771, 18265, 18626], 'EC': [3990, 4159, 4210, 6394, 6472, 6627], 'FB': [4129, 6434, 6450, 6508, 6675, 13528], 'F3 carousel': [4199, 6518, 6634, 6940, 14198, 17740], 'F4': [4402, 6601, 6666, 6941, 9377, 9435], 'F9 gif latch': [5238, 5872, 6781, 8863], 'EA template': [5719, 7361, 8320, 13863, 13958], 'D6': [6844, 6950, 6985, 9126, 18240, 19667]}
+2026-11-26 14:46:15 probe: 4e 4e 4e 01
+2026-11-26 14:46:16 before: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:46:16 GIF bank query before the upload: d8 01 01 02
+2026-11-26 14:46:16 F2 BEGIN sent
+2026-11-26 14:46:17 F1 with 1280 sector erases sent
+2026-11-26 14:46:17 quiet exit sent
+2026-11-26 14:46:18 erase query 1: d7 01 01 02
+2026-11-26 14:46:18 erase query 2: d7 01 01 02
+2026-11-26 14:46:18 erase query 3: d7 01 01 02
+2026-11-26 14:46:20 erase query 10: d7 01 01 02
+2026-11-26 14:46:24 erase query 20: d7 01 01 02
+2026-11-26 14:46:27 erase query 30: d7 01 01 02
+2026-11-26 14:46:30 erase query 40: d7 01 01 02
+2026-11-26 14:46:33 erase query 50: d7 01 01 02
+2026-11-26 14:46:36 erase query 60: d7 01 01 02
+2026-11-26 14:46:39 erase query 70: d7 01 01 02
+2026-11-26 14:46:42 erase query 80: d7 01 01 02
+2026-11-26 14:46:45 erase query 90: d7 01 01 02
+2026-11-26 14:46:48 erase query 100: d7 01 01 02
+2026-11-26 14:46:50 erase query 104: d7 00 01 02
+2026-11-26 14:46:50 erase finished: 1280 sectors in at most 32.7 s (26 ms each)
+2026-11-26 14:46:50 F2 BEGIN sent
+2026-11-26 14:46:51 F1 without erase sent
+2026-11-26 14:46:52 data chunk 0 of 20478 sent
+2026-11-26 14:47:01 data chunk 500 of 20478 sent
+2026-11-26 14:47:10 data chunk 1000 of 20478 sent
+2026-11-26 14:47:20 data chunk 1500 of 20478 sent
+2026-11-26 14:47:29 data chunk 2000 of 20478 sent
+2026-11-26 14:47:39 data chunk 2500 of 20478 sent
+2026-11-26 14:47:48 data chunk 3000 of 20478 sent
+2026-11-26 14:47:58 data chunk 3500 of 20478 sent
+2026-11-26 14:48:07 data chunk 4000 of 20478 sent
+2026-11-26 14:48:16 data chunk 4500 of 20478 sent
+2026-11-26 14:48:26 data chunk 5000 of 20478 sent
+2026-11-26 14:48:35 data chunk 5500 of 20478 sent
+2026-11-26 14:48:44 data chunk 6000 of 20478 sent
+2026-11-26 14:48:54 data chunk 6500 of 20478 sent
+2026-11-26 14:49:03 data chunk 7000 of 20478 sent
+2026-11-26 14:49:13 data chunk 7500 of 20478 sent
+2026-11-26 14:49:22 data chunk 8000 of 20478 sent
+2026-11-26 14:49:31 data chunk 8500 of 20478 sent
+2026-11-26 14:49:41 data chunk 9000 of 20478 sent
+2026-11-26 14:49:50 data chunk 9500 of 20478 sent
+2026-11-26 14:50:00 data chunk 10000 of 20478 sent
+2026-11-26 14:50:09 data chunk 10500 of 20478 sent
+2026-11-26 14:50:19 data chunk 11000 of 20478 sent
+2026-11-26 14:50:28 data chunk 11500 of 20478 sent
+2026-11-26 14:50:37 data chunk 12000 of 20478 sent
+2026-11-26 14:50:47 data chunk 12500 of 20478 sent
+2026-11-26 14:50:56 data chunk 13000 of 20478 sent
+2026-11-26 14:51:06 data chunk 13500 of 20478 sent
+2026-11-26 14:51:15 data chunk 14000 of 20478 sent
+2026-11-26 14:51:25 data chunk 14500 of 20478 sent
+2026-11-26 14:51:34 data chunk 15000 of 20478 sent
+2026-11-26 14:51:43 data chunk 15500 of 20478 sent
+2026-11-26 14:51:53 data chunk 16000 of 20478 sent
+2026-11-26 14:52:02 data chunk 16500 of 20478 sent
+2026-11-26 14:52:11 data chunk 17000 of 20478 sent
+2026-11-26 14:52:21 data chunk 17500 of 20478 sent
+2026-11-26 14:52:30 data chunk 18000 of 20478 sent
+2026-11-26 14:52:40 data chunk 18500 of 20478 sent
+2026-11-26 14:52:49 data chunk 19000 of 20478 sent
+2026-11-26 14:52:58 data chunk 19500 of 20478 sent
+2026-11-26 14:53:08 data chunk 20000 of 20478 sent
+2026-11-26 14:53:17 all 20478 data chunks sent in 385.1 s
+2026-11-26 14:53:17 GIF bank query after the last chunk: d8 01 01 01
+2026-11-26 14:53:17 F2 END sent
+2026-11-26 14:53:18 GIF bank query after F2 END: d8 02 02 01
+2026-11-26 14:53:20 after: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:53:20 RESULT: ok

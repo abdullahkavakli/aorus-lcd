@@ -1,0 +1,27 @@
+2026-11-26 00:14:19 --- two-pass: ../media/badapple_loop.gif: payload 554698 B, 239 frames, 101 ms/frame, 2167 data chunks, 136 sectors
+2026-11-26 00:14:19 chunks that would run as commands if the panel were not in upload mode: {'40 colour': [1, 6, 97, 366, 775, 790], 'AA save config': [3, 8, 1260, 1622], '02 mode := text': [226, 309, 317, 692, 729, 860], '01 redraw': [364, 387, 890, 964, 977, 1123], '77 DEMO LATCH': [1528], 'EA template': [1596, 1686], 'E6 effect': [1597, 1650], 'DE': [1598, 1635, 2056], 'D7': [1620], 'DF': [1629, 1725], 'D6': [1655], 'E1 widgets': [1682, 2029], 'F2': [1706], 'E5 mode': [1738], 'EC': [1778], 'F1 ERASE HEADER': [1785, 1896], 'FA': [1891], 'E7 lcd on/off': [1904], 'E3 sensors': [1937], 'E9': [1968], 'D8': [2016]}
+2026-11-26 00:14:19 probe: 4e 4e 4e 01
+2026-11-26 00:14:20 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 00:14:20 GIF bank query before the upload: d8 01 01 02
+2026-11-26 00:14:20 F2 BEGIN sent
+2026-11-26 00:14:21 F1 with 136 sector erases sent
+2026-11-26 00:14:21 quiet exit sent
+2026-11-26 00:14:21 erase query 1: d7 01 01 02
+2026-11-26 00:14:22 erase query 2: d7 01 01 02
+2026-11-26 00:14:22 erase query 3: d7 01 01 02
+2026-11-26 00:14:24 erase query 10: d7 01 01 02
+2026-11-26 00:14:24 erase query 11: d7 00 01 02
+2026-11-26 00:14:24 erase finished: 136 sectors in at most 3.9 s (29 ms each)
+2026-11-26 00:14:25 F2 BEGIN sent
+2026-11-26 00:14:26 F1 without erase sent
+2026-11-26 00:14:27 data chunk 0 of 2167 sent
+2026-11-26 00:14:36 data chunk 500 of 2167 sent
+2026-11-26 00:14:45 data chunk 1000 of 2167 sent
+2026-11-26 00:14:55 data chunk 1500 of 2167 sent
+2026-11-26 00:15:04 data chunk 2000 of 2167 sent
+2026-11-26 00:15:07 all 2167 data chunks sent in 40.7 s
+2026-11-26 00:15:08 GIF bank query after the last chunk: d8 01 01 01
+2026-11-26 00:15:08 F2 END sent
+2026-11-26 00:15:08 GIF bank query after F2 END: d8 02 02 01
+2026-11-26 00:15:11 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 00:15:11 RESULT: ok

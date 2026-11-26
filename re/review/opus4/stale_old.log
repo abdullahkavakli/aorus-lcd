@@ -1,0 +1,24 @@
+code: /tmp/opus4_review/old_code/aorus_lcd/panel.py
+== 2 sectors (4095 B)
+  A: bank query before END lost      code: FAILED: timeout (the panel has no reply to send)
+                                     panel: 2 erases, 16 programs, F2 END 0x, bank 1 flags (1, 1) count 3; first erase poll: d7 00 01 02
+  B: healthy                         code: ok
+                                     panel: 2 erases, 16 programs, F2 END 1x, bank 2 flags (2, 1) count 3; first erase poll: d7 00 01 01
+  C: healthy again                   code: ok
+                                     panel: 2 erases, 16 programs, F2 END 1x, bank 1 flags (1, 2) count 3; first erase poll: d7 00 02 01
+  D: healthy, 70 sectors             code: ok
+                                     panel: 70 erases, 1104 programs, F2 END 1x, bank 2 flags (2, 1) count 3; first erase poll: d7 01 01 02
+  E: healthy, first size again       code: ok
+                                     panel: 2 erases, 16 programs, F2 END 1x, bank 1 flags (1, 2) count 3; first erase poll: d7 00 02 01
+== 26 sectors (102399 B)
+  A: bank query before END lost      code: FAILED: timeout (the panel has no reply to send)
+                                     panel: 26 erases, 400 programs, F2 END 0x, bank 1 flags (1, 1) count 3; first erase poll: d7 00 01 02
+  B: healthy                         code: ok
+                                     panel: 26 erases, 400 programs, F2 END 1x, bank 2 flags (2, 1) count 3; first erase poll: d7 00 01 01
+  C: healthy again                   code: ok
+                                     panel: 26 erases, 400 programs, F2 END 1x, bank 1 flags (1, 2) count 3; first erase poll: d7 00 02 01
+  D: healthy, 70 sectors             code: ok
+                                     panel: 70 erases, 1104 programs, F2 END 1x, bank 2 flags (2, 1) count 3; first erase poll: d7 01 01 02
+  E: healthy, first size again       code: ok
+                                     panel: 26 erases, 400 programs, F2 END 1x, bank 1 flags (1, 2) count 3; first erase poll: d7 00 02 01
+exit=0

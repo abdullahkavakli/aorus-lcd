@@ -1,0 +1,9 @@
+# cmp -l lcd_f15.bin ../f14/lcd_f14.bin  (address = offset + 0x1000; values hex)
+addr 0x803e  F1.4=14  F1.5=15
+addr 0x916c  F1.4=14  F1.5=15
+addr 0xb782  F1.4=96  F1.5=fa
+addr 0xb783  F1.4=7a  F1.5=6a
+addr 0xb9ca  F1.4=96  F1.5=fa
+addr 0xb9cb  F1.4=70  F1.5=60
+addr 0xba4c  F1.4=96  F1.5=fa
+addr 0xba4d  F1.4=70  F1.5=60

@@ -1,0 +1,84 @@
+payload 2363444 B, 9236 writes, 9233 data chunks, nframes 961, delay 102 ms
+data chunk    95 (write #   97) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 00 00 28 80 ff ff 5e 80 00 00 43 80 ff ff 78 80 00 00
+data chunk   214 (write #  216) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 58 80 00 00 41 80 ff ff 5e 80 00 00 2b 80
+data chunk   302 (write #  304) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 5d 80 00 00 37 80 ff ff 5e 80 00 00 43 80
+data chunk   530 (write #  532) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 03 80 ff ff 42 80 00 00 46 80 ff ff 5e 80
+data chunk   537 (write #  539) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 0e 80 00 00 4a 80 ff ff 5e 80 00 00 54 80
+data chunk   543 (write #  545) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 22 80 00 00 4e 80 ff ff 5e 80 00 00 5c 80
+data chunk   610 (write #  612) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 13 80 00 00 4f 80 ff ff 5e 80 00 00 52 80 ff ff
+data chunk   684 (write #  686) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 35 80 00 00 03 00 ff ff 00 00 00 00 44 80
+data chunk   686 (write #  688) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 03 80 ff ff 3c 80 00 00 45 80 ff ff 5e 80
+data chunk   717 (write #  719) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 2b 80 00 00 0a 80 ff ff 5e 80 00 00 70 80
+data chunk   740 (write #  742) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 15 80 ff ff 5e 80 00 00 80 80 ff ff 3a 80
+data chunk   741 (write #  743) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 36 80 ff ff 3e 80 00 00 04 80 ff ff 03 80
+data chunk   754 (write #  756) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 08 80 ff ff 01 00 00 00 20 80 ff ff 5e 80 00 00
+data chunk   756 (write #  758) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 00 00 04 80 ff ff 0a 80 00 00 1d 80 ff ff 5e 80 00 00
+data chunk   831 (write #  833) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 03 80 00 00 2f 80 ff ff 5e 80 00 00 3d 80 ff ff
+data chunk   833 (write #  835) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 09 80 00 00 23 80 ff ff 5e 80 00 00 4f 80
+data chunk   842 (write #  844) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 03 80 ff ff 01 00 00 00 26 80 ff ff 5e 80 00 00
+data chunk   894 (write #  896) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 03 80 00 00 03 80 ff ff 02 00 00 00 00 00 03 80
+data chunk   920 (write #  922) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 35 80 00 00 1d 80 ff ff 5e 80 00 00 52 80
+data chunk   938 (write #  940) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 05 80 00 00 27 80 ff ff 5e 80 00 00 4b 80 ff ff
+data chunk   956 (write #  958) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 40 80 00 00 1e 80 ff ff 5e 80 00 00 53 80
+data chunk   963 (write #  965) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 3c 80 00 00 15 80 ff ff 5e 80 00 00 50 80 ff ff
+data chunk   966 (write #  968) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 18 80 ff ff 5e 80 00 00 4e 80 ff ff 23 80
+data chunk  1036 (write # 1038) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 0d 80 00 00 0e 80 ff ff 5e 80 00 00 56 80 ff ff
+data chunk  1068 (write # 1070) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff 00 00 06 80 ff ff 02 00 00 00 00 00 12 80 ff ff
+data chunk  1098 (write # 1100) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 12 80 ff ff 5e 80 00 00 61 80 ff ff 5b 80 00 00
+data chunk  1125 (write # 1127) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 05 80 00 00 01 00 ff ff 06 80 00 00 0f 80
+data chunk  1169 (write # 1171) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 05 80 00 00 13 80 ff ff 5e 80 00 00 4d 80 ff ff
+data chunk  1186 (write # 1188) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 18 80 ff ff 5e 80 00 00 4f 80 ff ff 28 80 00 00
+data chunk  1199 (write # 1201) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 03 80 00 00 19 80 ff ff 5e 80 00 00 46 80
+data chunk  1259 (write # 1261) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 2f 80 00 00 09 80 ff ff 02 00 00 00 00 00 1e 80
+data chunk  1260 (write # 1262) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 ff ff 07 80 00 00 05 80 ff ff 3a 80 00 00 25 80 ff ff
+data chunk  1274 (write # 1276) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 05 80 00 00 20 80 ff ff 5e 80 00 00 6d 80
+data chunk  1328 (write # 1330) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 80 ff ff 96 80 00 00 aa 80 ff ff 96 80 00 00 aa 80 ff ff
+data chunk  1574 (write # 1576) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 c1 80 ff ff 5e 80 00 00 e2 80 ff ff 5e 80 00 00
+data chunk  1578 (write # 1580) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 66 80 00 00 15 80 ff ff c4 80 00 00 01 00 ff ff
+data chunk  1599 (write # 1601) op 0xdf: query reply queued   head df 80 ff ff 61 80 00 00 dc 80 ff ff 64 80 00 00 de 80 ff ff
+data chunk  1653 (write # 1655) op 0xdf: query reply queued   head df 80 00 00 61 80 ff ff df 80 00 00 61 80 ff ff e0 80 00 00
+data chunk  1675 (write # 1677) op 0xe5: mode set from data (0x8394)  -> raw mode 8   head e5 80 00 00 5b 80 ff ff e6 80 00 00 5a 80 ff ff e6 80 00 00
+data chunk  1693 (write # 1695) op 0xd8: query reply queued   head d8 80 00 00 05 00 ff ff 00 00 ff ff ff ff 00 00 63 80 ff ff
+data chunk  1720 (write # 1722) op 0xeb: query reply queued   head eb 80 00 00 56 80 ff ff e9 80 00 00 57 80 ff ff e9 80 00 00
+data chunk  1762 (write # 1764) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 2a 80 ff ff cf 80 00 00 0b 80 ff ff 0f 80 00 00
+data chunk  1792 (write # 1794) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 13 80 ff ff 28 81 00 00 04 80 ff ff 01 00 00 00
+data chunk  1822 (write # 1824) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 3a 80 ff ff de 80 00 00 64 80 ff ff e0 80 00 00
+data chunk  1829 (write # 1831) op 0xe3: sensor feed (0x831a)   head e3 80 00 00 60 80 ff ff e0 80 00 00 04 80 ff ff 02 00 00 00
+data chunk  1842 (write # 1844) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 10 80 ff ff 2a 81 00 00 03 80 ff ff 04 80
+data chunk  1843 (write # 1845) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 06 80 00 00 07 80 ff ff 12 80 00 00 3f 80
+data chunk  1864 (write # 1866) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 0c 80 00 00 08 80 ff ff 2a 81 00 00 06 80 ff ff
+data chunk  1876 (write # 1878) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 10 80 ff ff 2b 81 00 00 03 80 ff ff 03 80
+data chunk  1884 (write # 1886) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 07 80 00 00 0b 80 ff ff 09 81 00 00 03 80 ff ff
+data chunk  1920 (write # 1922) op 0xe9: clear 0x20000321 (0x89ac)   head e9 80 00 00 02 00 ff ff ff ff 0f 80 00 00 09 80 ff ff 03 80
+data chunk  1927 (write # 1929) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 4f 80 ff ff bf 80 00 00 81 80 ff ff c1 80 00 00
+data chunk  1931 (write # 1933) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 ff ff ce 80 00 00 72 80 ff ff cf 80 00 00 71 80 ff ff
+data chunk  1934 (write # 1936) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 0b 80 ff ff 1e 81 00 00 22 80 ff ff 1e 81
+data chunk  1941 (write # 1943) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 11 81 00 00 04 80 ff ff 23 80 00 00 04 80 ff ff
+data chunk  1944 (write # 1946) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 05 80 00 00 43 80 ff ff fe 80 00 00 05 80
+data chunk  1990 (write # 1992) op 0xed: query reply queued   head ed 80 00 00 19 80 ff ff 01 00 00 00 0a 80 ff ff 25 80 00 00
+data chunk  2000 (write # 2002) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 07 80 ff ff 28 81 00 00 0e 80 ff ff 01 00
+data chunk  2027 (write # 2029) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 29 80 ff ff 0e 81 00 00 07 80 ff ff 01 00
+data chunk  2037 (write # 2039) op 0xe8: I2C inactivity limit 0x20000114 := byte5 ms (0x899c)  -> limit = 128 ms   head e8 80 00 00 1a 80 ff ff 03 80 00 00 12 80 ff ff 1f 80 00 00
+data chunk  2043 (write # 2045) op 0xe7: LCD on/off from data (0x898a)   head e7 80 00 00 1a 80 ff ff 04 80 00 00 0b 80 ff ff 26 80 00 00
+data chunk  2075 (write # 2077) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 06 80 ff ff 07 00 00 00 00 00 ff ff ff ff
+data chunk  2085 (write # 2087) op 0xd7: query reply queued   head d7 80 00 00 69 80 ff ff d7 80 00 00 69 80 ff ff d7 80 00 00
+data chunk  2168 (write # 2170) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 13 80 ff ff 0a 80 00 00 25 80 ff ff fa 80
+data chunk  2213 (write # 2215) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 0e 80 ff ff 04 80 00 00 27 80 ff ff 08 80 00 00
+data chunk  2215 (write # 2217) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 05 80 ff ff 02 00 00 00 00 00 10 80 ff ff 1e 80
+data chunk  2552 (write # 2554) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 5f 80 ff ff 5e 80 00 00 5e 80 ff ff 1e 80
+data chunk  2638 (write # 2640) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 08 80 ff ff 29 80 00 00 4b 80 ff ff 5e 80
+data chunk  2662 (write # 2664) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 ff ff 27 80 00 00 44 80 ff ff 5e 80 00 00 77 80 ff ff
+data chunk  2681 (write # 2683) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 04 80 ff ff 34 80 00 00 3b 80 ff ff 5e 80
+data chunk  2686 (write # 2688) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 00 00 11 80 ff ff 27 80 00 00 45 80 ff ff 5e 80 00 00
+data chunk  2755 (write # 2757) op 0x77: DEMO/auto-cycle on: 0x2000001d=1 (0x8296) -> BFTM steps mode 1->2->3->7->5 every 4 s   head 77 80 ff ff 39 80 00 00 32 80 ff ff 5e 80 00 00 77 80 ff ff
+data chunk  2934 (write # 2936) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 29 80 00 00 15 80 ff ff 5e 80 00 00 74 80 ff ff
+data chunk  2956 (write # 2958) op 0xd6: query reply queued   head d6 80 00 00 69 80 ff ff d7 80 00 00 69 80 ff ff d7 80 00 00
+data chunk  2971 (write # 2973) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 06 80 ff ff 98 80 00 00 3f 80 ff ff 20 80
+data chunk  3021 (write # 3023) op 0xe9: clear 0x20000321 (0x89ac)   head e9 80 00 00 57 80 ff ff e9 80 00 00 58 80 ff ff e8 80 00 00
+data chunk  3199 (write # 3201) op 0xe9: clear 0x20000321 (0x89ac)   head e9 80 00 00 31 80 ff ff 1a 80 00 00 04 80 ff ff 04 80 00 00
+data chunk  3221 (write # 3223) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 3e 80 ff ff 5e 80 00 00 6a 80 ff ff 03 80
+data chunk  3265 (write # 3267) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 6d 80 00 00 17 80 ff ff 06 80 00 00 0c 80 ff ff
+data chunk  3301 (write # 3303) op 0x01: flag 0x2000004e=1 (0x800a)   head 01 00 ff ff 06 80 00 00 50 80 ff ff 5e 80 00 00 4f 80 ff ff
+data chunk  3307 (write # 3309) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 00 00 00 00 0b 80 ff ff 0d 80 00 00 02 00 ff ff ff ff
+data chunk  3458 (write # 3460) op 0x02: flag 0x200000fc=1, mode:=5 (TEXT) (0x8014)   head 02 00 ff ff ff ff 1f 80 00 00 04 80 ff ff 71 80 00 00 0a 80
+opcode hit counts: {'0x01': 27, '0x02': 34, '0x77': 6, '0xaa': 1, '0xd6': 1, '0xd7': 1, '0xd8': 1, '0xdf': 2, '0xe3': 1, '0xe5': 1, '0xe7': 1, '0xe8': 1, '0xe9': 3, '0xeb': 1, '0xed': 1}

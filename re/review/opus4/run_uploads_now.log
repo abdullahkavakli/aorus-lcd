@@ -1,0 +1,151 @@
+numbered_300.gif: 561202 B, 2193 chunks, 138 sectors
+
+== healthy panel, bank 1 on screen
+   code says : exit 0: RESULT: ok
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 48 s
+   log:
+     probe: ff ff ff 01
+     before: {'firmware': '1.5', 'mode': 5, 'on': False, 'widgets': ['clock', 'usage', 'fan', 'vram_clock', 'vram'], 'interval': 2}; D7 d7 00 02 02
+     GIF bank query before the upload: d8 01 01 02
+     F2 BEGIN sent
+     F1 with 138 sector erases sent
+     quiet exit sent
+     erase query 1: d7 01 01 02
+     erase query 2: d7 01 01 02
+     erase query 3: d7 01 01 02
+     erase query 10: d7 00 01 02
+     erase finished: 138 sectors in at most 4.2 s (31 ms each)
+     F2 BEGIN sent
+     F1 without erase sent
+     data chunk 0 of 2193 sent
+     data chunk 500 of 2193 sent
+     data chunk 1000 of 2193 sent
+     data chunk 1500 of 2193 sent
+     data chunk 2000 of 2193 sent
+     all 2193 data chunks sent in 36.2 s
+     GIF bank query after the last chunk: d8 01 01 01
+     F2 END sent
+     GIF bank query after F2 END: d8 02 02 01
+     after: {'firmware': '1.5', 'mode': 5, 'on': False, 'widgets': ['clock', 'usage', 'fan', 'vram_clock', 'vram'], 'interval': 2}; D7 d7 00 02 02
+     RESULT: ok
+
+== healthy panel, bank 2 on screen
+   code says : exit 0: RESULT: ok
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 1x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 48 s
+
+== the main loop is late once: chunk 100 is overwritten
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 2190 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 44 s
+
+== the main loop is late after the chunk before the last
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 2192 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 44 s
+
+== the main loop is late after the last chunk (50 ms)
+   code says : exit 0: RESULT: ok
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 48 s
+
+== the panel rolls back by itself after chunk 1000 and runs the rest as commands
+   code says : exit 1: RESULT: failed, the panel left upload mode during the data and rolled the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 1001 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 5 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 44 s
+
+== the panel rolls back by itself after the chunk before the last
+   code says : exit 1: RESULT: failed, the panel left upload mode during the data and rolled the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 2192 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 44 s
+
+== reset after 60 of 138 erases, deaf for 0.0 s
+   code says : exit 1: RESULT: failed, the panel restarted during the erase (its reply d7 00 00 00 no longer ends in 01 02), so the erase may be incomplete; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 60 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 5 s
+
+== reset after 60 of 138 erases, deaf for 0.2 s
+   code says : exit 1: RESULT: failed, the panel restarted during the erase (its reply d7 00 00 00 no longer ends in 01 02), so the erase may be incomplete; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 60 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 5 s
+
+== reset after 60 of 138 erases, deaf for 0.4 s
+   code says : exit 1: RESULT: failed, the panel restarted during the erase (its reply d7 00 00 00 no longer ends in 01 02), so the erase may be incomplete; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 60 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 7 s
+
+== reset after 60 of 138 erases, deaf for 5.0 s
+   code says : exit 1: RESULT: failed, the panel restarted during the erase (its reply d7 00 00 00 no longer ends in 01 02), so the erase may be incomplete; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 60 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 11 s
+
+== reset after the last erase, deaf for 0 s
+   code says : exit 1: RESULT: failed, the panel restarted during the erase (its reply d7 00 00 00 no longer ends in 01 02), so the erase may be incomplete; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 7 s
+
+== reset after data chunk 1000, deaf for 0.0 s
+   code says : exit 1: RESULT: failed, the panel does not report the new GIF as playing (GIF bank query: d8 01 01 01); the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 1000 of 2193 chunks programmed, data NOT the payload; F2 END sent 1x; bank 1 flags (1, 1) raw mode 0 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 45 s
+
+== reset after data chunk 1000, deaf for 0.4 s
+   code says : exit 1: RESULT: failed, NACK (the chip is restarting); the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 1000 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 1; 24 s
+
+== the panel misses the first F1 (erase header)
+   code says : exit 1: RESULT: failed, the panel reports no erase in progress; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 0 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 239 loading 0 demo latch 0; restarts 0; 4 s
+
+== the panel misses the quiet exit
+   code says : exit 1: RESULT: failed, the panel did not leave upload mode; it rolls the upload back by itself and keeps the previous GIF
+   panel has : 83 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 1 count 300 loading 1 demo latch 0; restarts 0; 4 s
+
+== the panel misses the erase query that would have answered idle (config save)
+   code says : exit 0: RESULT: ok
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 48 s
+
+== the panel misses five erase queries in a row
+   code says : exit 1: RESULT: failed, the panel does not answer the erase query (D7); the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 11 s
+
+== the panel misses the second F1 (no erase): the data runs as commands
+   code says : exit 1: RESULT: failed, the panel left upload mode during the data and rolled the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 0 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 0 flags (0, 0) raw mode 5 upload mode 0 count 0 loading 0 demo latch 0; restarts 0; 44 s
+
+== the panel misses the bank query before F2 END
+   code says : exit 1: RESULT: failed, timeout (the panel has no reply to send); the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 0x; bank 1 flags (1, 1) raw mode 6 upload mode 0 count 300 loading 1 demo latch 0; restarts 0; 44 s
+
+== the panel misses F2 END
+   code says : exit 1: RESULT: failed, the panel does not report the new GIF as playing (GIF bank query: d8 01 01 01); the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data identical; F2 END sent 1x; bank 1 flags (1, 1) raw mode 6 upload mode 0 count 300 loading 1 demo latch 0; restarts 0; 45 s
+
+== small upload (2 sectors), the panel misses the first F1
+   code says : exit 1: RESULT: failed, the panel left upload mode during the data and rolled the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 0 erases, 22 of 22 chunks programmed, data identical; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 300 loading 1 demo latch 0; restarts 0; 5 s
+
+== small upload (2 sectors), healthy
+   code says : exit 0: RESULT: ok
+   panel has : 2 erases, 22 of 22 chunks programmed, data identical; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 9 s
+
+badapple_full_2level.gif: 5242152 B, 20478 chunks
+
+== the whole song, healthy panel
+   code says : exit 0: RESULT: ok
+   panel has : 1280 erases, 20478 of 20478 chunks programmed, data identical; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 2137 loading 0 demo latch 0; restarts 0; 384 s
+   log tail:
+     data chunk 19000 of 20478 sent
+     data chunk 19500 of 20478 sent
+     data chunk 20000 of 20478 sent
+     all 20478 data chunks sent in 337.9 s
+     GIF bank query after the last chunk: d8 01 01 01
+     F2 END sent
+     GIF bank query after F2 END: d8 02 02 01
+     after: {'firmware': '1.5', 'mode': 5, 'on': False, 'widgets': ['clock', 'usage', 'fan', 'vram_clock', 'vram'], 'interval': 2}; D7 d7 00 02 02
+     RESULT: ok
+
+== the whole song, chunk 15000 overwritten
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 1280 erases, 20475 of 20478 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 2137 loading 0 demo latch 0; restarts 0; 381 s
+
+== the whole song, the panel rolls back after chunk 80, the rest runs as commands
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 1280 erases, 20476 of 20478 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 2137 loading 0 demo latch 0; restarts 0; 381 s
+
+== the whole song, the panel rolls back after chunk 1700, the rest runs as commands
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 1284 erases, 20043 of 20478 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 5 upload mode 0 count 2137 loading 0 demo latch 1; restarts 0; 381 s
+
+== the whole song, the panel rolls back after chunk 14560, the rest runs as commands
+   code says : exit 1: RESULT: failed, the panel still expected data after the last chunk, so it lost one; it rolls the upload back; the panel may be left on its "Loading" screen (selecting the mode again ends it), and the previous GIF with the new one's frame count and delay, so that it stops after one pass if the new GIF has more frames; a successful upload repairs both
+   panel has : 1282 erases, 20477 of 20478 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 2) raw mode 6 upload mode 0 count 2137 loading 0 demo latch 0; restarts 0; 381 s
+exit=0

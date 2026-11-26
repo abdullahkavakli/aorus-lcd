@@ -1,0 +1,17 @@
+2026-11-26 14:37:04 --- flash --image f15-gif16 --yes
+2026-11-26 14:37:04 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.5 + long-GIF patch, 58328 bytes, 7297 bus writes
+2026-11-26 14:37:04 panel: the firmware is running (0x61 answers)
+2026-11-26 14:37:04 before: {'firmware': '1.6', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:37:04 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-26 14:37:04 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-26 14:37:04 writing F1.5 + long-GIF patch through the bootloader at 0x22; do not power off
+2026-11-26 14:37:14   2151/7297
+2026-11-26 14:37:24   4948/7297
+2026-11-26 14:37:33   7297/7297
+2026-11-26 14:37:33 all 7297 writes done; the bootloader reported ready after each
+2026-11-26 14:37:33 bootloader status replies: 01 5a fe a5 x 7297
+2026-11-26 14:37:33 asking the bootloader to start the firmware
+2026-11-26 14:37:33 bootloader replied 01 5a fe a5
+2026-11-26 14:37:33 firmware is running
+2026-11-26 14:37:35 after: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:37:35 the panel reports version 1.5, as F1.5 + long-GIF patch should

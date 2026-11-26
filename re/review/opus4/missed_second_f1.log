@@ -1,0 +1,6 @@
+== 2 sectors, zero payload, second F1 missed: code ok
+   panel: 2 erases, 0 of 16 chunks programmed, bank 2 flags (2, 1) latch 0
+    ['GIF bank query before the upload: d8 01 01 02', 'GIF bank query after the last chunk: d8 01 01 01', 'GIF bank query after F2 END: d8 02 02 01']
+== 70 sectors, zero payload, second F1 missed: code ok
+   panel: 70 erases, 0 of 1104 chunks programmed, bank 2 flags (2, 1) latch 0
+    ['GIF bank query before the upload: d8 01 01 02', 'GIF bank query after the last chunk: d8 01 01 01', 'GIF bank query after F2 END: d8 02 02 01']

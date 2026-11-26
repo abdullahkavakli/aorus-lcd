@@ -1,0 +1,11 @@
+payload 2363444 B, 9236 writes, 9233 data chunks, nframes 961, delay 102 ms
+data chunk     3 (write #    5) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 a9 ca 03 00 40 01 aa 00 03 00 d3 d8 03 00 40 01
+data chunk     8 (write #   10) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 4f a7 07 00 40 01 aa 00 03 00 cd ad 07 00 40 01
+data chunk    13 (write #   15) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 35 df 0b 00 40 01 aa 00 03 00 f5 e7 0b 00 40 01
+data chunk    18 (write #   20) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 77 e3 0f 00 40 01 aa 00 03 00 37 e9 0f 00 40 01
+data chunk    23 (write #   25) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 35 e1 16 00 40 01 aa 00 03 00 67 ee 16 00 40 01
+data chunk    27 (write #   29) op 0xfb: clears 0x200002f4/6/8 (0x8ed2)   head fb 7b 1a 00 40 01 aa 00 03 00 79 7d 1a 00 40 01 aa 00 03 00
+data chunk    28 (write #   30) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 95 db 1a 00 40 01 aa 00 03 00 37 e4 1a 00 40 01
+data chunk    32 (write #   34) op 0xd7: query reply queued   head d7 e2 1e 00 40 01 aa 00 03 00 6b e3 1e 00 40 01 aa 00 03 00
+data chunk    33 (write #   35) op 0xaa: save config to internal flash (0x8024 -> 0x2000004f)   head aa 00 03 00 55 52 1f 00 40 01 aa 00 03 00 f1 57 1f 00 40 01
+opcode hit counts: {'0xaa': 7, '0xd7': 1, '0xfb': 1}

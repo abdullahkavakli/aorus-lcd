@@ -1,0 +1,25 @@
+== byte 200 of F2 END lost (a padding byte)
+   code : ok
+   panel: bank 2 flags (2, 1) latch 0 loading 0; programmed 22 of 22 chunks
+   log  :
+     GIF bank query before the upload: d8 01 01 02
+     GIF bank query after the last chunk: d8 01 01 01
+     GIF bank query after F2 END failed: timeout (the panel has no reply to send)
+     GIF bank query after F2 END, asked again: d8 02 02 01
+== byte 3 of F2 END lost (a magic byte)
+   code : FAILED: the panel does not report the new GIF as playing (GIF bank query: d8 01 01 01)
+   panel: bank 1 flags (1, 1) latch 0 loading 1; programmed 22 of 22 chunks
+   log  :
+     GIF bank query before the upload: d8 01 01 02
+     GIF bank query after the last chunk: d8 01 01 01
+     GIF bank query after F2 END failed: timeout (the panel has no reply to send)
+     GIF bank query after F2 END, asked again: d8 01 01 01
+== byte 5 of F2 END lost (the END byte)
+   code : FAILED: the panel does not report the new GIF as playing (GIF bank query: d8 01 01 01)
+   panel: bank 1 flags (1, 1) latch 0 loading 1; programmed 22 of 22 chunks
+   log  :
+     GIF bank query before the upload: d8 01 01 02
+     GIF bank query after the last chunk: d8 01 01 01
+     GIF bank query after F2 END failed: timeout (the panel has no reply to send)
+     GIF bank query after F2 END, asked again: d8 01 01 01
+exit=0

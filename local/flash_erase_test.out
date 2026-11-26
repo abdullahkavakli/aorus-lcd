@@ -1,0 +1,17 @@
+2026-11-26 14:34:03 --- flash --image f14-erase-test --yes
+2026-11-26 14:34:03 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.4 erase test, 58328 bytes, 7297 bus writes
+2026-11-26 14:34:03 panel: the firmware is running (0x61 answers)
+2026-11-26 14:34:04 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:34:04 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-26 14:34:04 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-26 14:34:04 writing F1.4 erase test through the bootloader at 0x22; do not power off
+2026-11-26 14:34:13   2267/7297
+2026-11-26 14:34:23   4885/7297
+2026-11-26 14:34:32   7297/7297
+2026-11-26 14:34:32 all 7297 writes done; the bootloader reported ready after each
+2026-11-26 14:34:32 bootloader status replies: 01 5a fe a5 x 7297
+2026-11-26 14:34:32 asking the bootloader to start the firmware
+2026-11-26 14:34:32 bootloader replied 01 5a fe a5
+2026-11-26 14:34:33 firmware is running
+2026-11-26 14:34:35 after: {'firmware': '1.6', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:34:35 the panel reports version 1.6, as F1.4 erase test should

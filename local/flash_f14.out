@@ -1,0 +1,15 @@
+2026-11-22 22:23:39 --- flash --image f14 --yes
+2026-11-22 22:23:39 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.4, 58328 bytes, 7297 bus writes
+2026-11-22 22:23:39 panel: the firmware is running (0x61 answers)
+2026-11-22 22:23:39 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-22 22:23:39 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-22 22:23:40 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-22 22:23:40 writing F1.4 through the bootloader at 0x22; do not power off
+2026-11-22 22:23:49   2732/7297
+2026-11-22 22:23:59   6167/7297
+2026-11-22 22:24:03   7297/7297
+2026-11-22 22:24:03 all 7297 writes done; the bootloader reported ready after each
+2026-11-22 22:24:03 asking the bootloader to start the firmware
+2026-11-22 22:24:03 bootloader replied 01 5a fe a5
+2026-11-22 22:24:03 firmware is running
+2026-11-22 22:24:05 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}

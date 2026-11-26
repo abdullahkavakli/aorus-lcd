@@ -1,0 +1,21 @@
+== control (no change): 1 failed, 36 passed in 0.32s
+   new tests failing : none
+   other tests failing: ['test_example_config_is_valid']
+== M1 erase_must_be_seen: size only: 2 failed, 35 passed in 0.32s
+   new tests failing : ['test_two_pass_wants_to_see_even_a_short_erase_if_the_new_bank_was_already_flagged']
+   other tests failing: ['test_example_config_is_valid']
+== M2 bank reply: flags not required: 2 failed, 35 passed in 0.32s
+   new tests failing : ['test_two_pass_refuses_a_bank_reply_that_could_not_show_a_restart']
+   other tests failing: ['test_example_config_is_valid']
+== M3 log line after the 20 s check (old order): 2 failed, 35 passed in 0.32s
+   new tests failing : ['test_two_pass_counts_a_slow_log_line_as_part_of_the_chunk']
+   other tests failing: ['test_example_config_is_valid']
+== M4 query before F2 END repeated once: 2 failed, 35 passed in 0.32s
+   new tests failing : ['test_two_pass_never_repeats_the_bank_query_before_f2_end']
+   other tests failing: ['test_example_config_is_valid']
+== M5 query after F2 END not repeated: 2 failed, 35 passed in 0.33s
+   new tests failing : ['test_two_pass_asks_again_after_f2_end_if_the_bank_query_got_no_answer']
+   other tests failing: ['test_example_config_is_valid']
+== M6 whole pre-edit panel.py: 5 failed, 32 passed in 0.33s
+   new tests failing : ['test_two_pass_wants_to_see_even_a_short_erase_if_the_new_bank_was_already_flagged', 'test_two_pass_refuses_a_bank_reply_that_could_not_show_a_restart', 'test_two_pass_counts_a_slow_log_line_as_part_of_the_chunk', 'test_two_pass_asks_again_after_f2_end_if_the_bank_query_got_no_answer']
+   other tests failing: ['test_example_config_is_valid']

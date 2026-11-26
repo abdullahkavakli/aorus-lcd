@@ -1,0 +1,193 @@
+16:26:06 --- two-pass: text 'TEST 1': payload 6884 B, 3 frames, 255 ms/frame, 27 data chunks, 2 sectors
+16:26:06 chunks that would run as commands if the panel were not in upload mode: {'01 redraw': [7, 10, 15]}
+16:26:06 probe: 4e 4e 4e 01; before: {'firmware': '1.4', 'mode': 4, 'on': True, 'widgets': [], 'interval': 0}
+16:26:06 pre-check: D7 d7 00 4e 01; D8 d8 02 02 01
+16:26:07 +0.01s F2 BEGIN sent
+16:26:07 +0.52s F1 (erase mode 1, 2 sectors) sent
+16:26:08 +1.02s quiet exit sent
+16:26:08 +1.33s D7 -> d7 00 02 01 (poll 1)
+16:26:08 +1.33s erase finished: <= 0.82s after F1 for 2 sectors (<= 408 ms/sector), saw 'erasing': False
+16:26:09 +1.84s F2 BEGIN sent
+16:26:09 +2.35s F1 (no erase) sent
+16:26:10 data chunk #0 ok at +3.36s (slowest write so far 7.7 ms)
+16:26:10 data chunk #1 ok at +3.37s (slowest write so far 7.7 ms)
+16:26:11 data chunk #26 ok at +3.82s (slowest write so far 10.4 ms)
+16:26:11 data: 27 chunks in 0.48s
+16:26:11 +3.84s F2 END sent
+16:26:13 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02; D8 d8 01 01 02
+16:26:13 RESULT: ok
+16:26:53 --- two-pass: ../media/badapple_test60.gif: payload 259130 B, 60 frames, 100 ms/frame, 1013 data chunks, 64 sectors
+16:26:53 chunks that would run as commands if the panel were not in upload mode: {'40': [1, 357, 525], '01 redraw': [9, 16, 22, 24, 28, 42], 'AA save config': [15, 17, 23, 53, 56, 62], '02 mode:=text': [32, 173, 209, 210, 249, 330], '77 DEMO LATCH': [409], 'E1 widgets': [830], 'DE': [846]}
+16:26:53 probe: 4e 4e 4e 01; before: {'firmware': '1.4', 'mode': 4, 'on': True, 'widgets': [], 'interval': 0}
+16:26:53 pre-check: D7 d7 00 4e 01; D8 d8 01 01 02
+16:26:54 +0.01s F2 BEGIN sent
+16:26:55 +0.52s F1 (erase mode 1, 64 sectors) sent
+16:26:55 +1.02s quiet exit sent
+16:26:55 +1.33s D7 -> d7 01 01 02 (poll 1)
+16:26:56 +1.64s D7 -> d7 01 01 02 (poll 2)
+16:26:56 +1.95s D7 -> d7 01 01 02 (poll 3)
+16:26:57 +2.57s D7 -> d7 00 01 02 (poll 5)
+16:26:57 +2.57s erase finished: <= 2.05s after F1 for 64 sectors (<= 32 ms/sector), saw 'erasing': True
+16:26:57 +3.08s F2 BEGIN sent
+16:26:58 +3.58s F1 (no erase) sent
+16:26:59 data chunk #0 ok at +4.59s (slowest write so far 7.6 ms)
+16:26:59 data chunk #1 ok at +4.61s (slowest write so far 7.6 ms)
+16:27:07 data chunk #500 ok at +13.45s (slowest write so far 13.5 ms)
+16:27:16 data chunk #1000 ok at +22.30s (slowest write so far 13.5 ms)
+16:27:17 data chunk #1012 ok at +22.51s (slowest write so far 13.5 ms)
+16:27:17 data: 1013 chunks in 17.94s
+16:27:17 +22.53s F2 END sent
+16:27:19 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02; D8 d8 02 02 01
+16:27:19 RESULT: ok
+16:29:26 --- two-pass: ../media/badapple_loop.gif: payload 554698 B, 239 frames, 101 ms/frame, 2167 data chunks, 136 sectors
+16:29:26 chunks that would run as commands if the panel were not in upload mode: {'40': [1, 6, 97, 366, 775, 790], 'AA save config': [3, 8, 1260, 1622], '02 mode:=text': [226, 309, 317, 692, 729, 860], '01 redraw': [364, 387, 890, 964, 977, 1123], '77 DEMO LATCH': [1528], 'EA template': [1596, 1686], 'E6 effect': [1597, 1650], 'DE': [1598, 1635, 2056], 'D7': [1620], 'DF': [1629, 1725], 'D6': [1655], 'E1 widgets': [1682, 2029], 'F2': [1706], 'E5 mode': [1738], 'EC': [1778], 'F1 ERASE HEADER': [1785, 1896], 'FA': [1891], 'E7 lcd on/off': [1904], 'E3 sensors': [1937], 'E9': [1968], 'D8': [2016]}
+16:29:26 probe: 4e 4e 4e 01; before: {'firmware': '1.4', 'mode': 4, 'on': True, 'widgets': [], 'interval': 0}
+16:29:27 pre-check: D7 d7 00 4e 01; D8 d8 02 02 01
+16:29:27 +0.01s F2 BEGIN sent
+16:29:28 +0.52s F1 (erase mode 1, 136 sectors) sent
+16:29:28 +1.02s quiet exit sent
+16:29:29 +1.33s D7 -> d7 01 02 01 (poll 1)
+16:29:29 +1.64s D7 -> d7 01 02 01 (poll 2)
+16:29:29 +1.95s D7 -> d7 01 02 01 (poll 3)
+16:29:31 +4.11s D7 -> d7 01 02 01 (poll 10)
+16:29:32 +4.42s D7 -> d7 00 02 01 (poll 11)
+16:29:32 +4.42s erase finished: <= 3.90s after F1 for 136 sectors (<= 29 ms/sector), saw 'erasing': True
+16:29:32 +4.93s F2 BEGIN sent
+16:29:33 +5.44s F1 (no erase) sent
+16:29:34 data chunk #0 ok at +6.44s (slowest write so far 7.9 ms)
+16:29:34 data chunk #1 ok at +6.46s (slowest write so far 7.9 ms)
+16:29:42 data chunk #500 ok at +15.29s (slowest write so far 10.8 ms)
+16:29:51 data chunk #1000 ok at +24.14s (slowest write so far 11.7 ms)
+16:30:00 data chunk #1500 ok at +32.99s (slowest write so far 12.7 ms)
+16:30:09 data chunk #2000 ok at +41.84s (slowest write so far 12.7 ms)
+16:30:12 data chunk #2166 ok at +44.78s (slowest write so far 12.7 ms)
+16:30:12 data: 2167 chunks in 38.36s
+16:30:12 +44.80s F2 END sent
+16:30:15 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02; D8 d8 01 01 02
+16:30:15 RESULT: ok
+2026-11-26 00:14:19 --- two-pass: ../media/badapple_loop.gif: payload 554698 B, 239 frames, 101 ms/frame, 2167 data chunks, 136 sectors
+2026-11-26 00:14:19 chunks that would run as commands if the panel were not in upload mode: {'40 colour': [1, 6, 97, 366, 775, 790], 'AA save config': [3, 8, 1260, 1622], '02 mode := text': [226, 309, 317, 692, 729, 860], '01 redraw': [364, 387, 890, 964, 977, 1123], '77 DEMO LATCH': [1528], 'EA template': [1596, 1686], 'E6 effect': [1597, 1650], 'DE': [1598, 1635, 2056], 'D7': [1620], 'DF': [1629, 1725], 'D6': [1655], 'E1 widgets': [1682, 2029], 'F2': [1706], 'E5 mode': [1738], 'EC': [1778], 'F1 ERASE HEADER': [1785, 1896], 'FA': [1891], 'E7 lcd on/off': [1904], 'E3 sensors': [1937], 'E9': [1968], 'D8': [2016]}
+2026-11-26 00:14:19 probe: 4e 4e 4e 01
+2026-11-26 00:14:20 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 00:14:20 GIF bank query before the upload: d8 01 01 02
+2026-11-26 00:14:20 F2 BEGIN sent
+2026-11-26 00:14:21 F1 with 136 sector erases sent
+2026-11-26 00:14:21 quiet exit sent
+2026-11-26 00:14:21 erase query 1: d7 01 01 02
+2026-11-26 00:14:22 erase query 2: d7 01 01 02
+2026-11-26 00:14:22 erase query 3: d7 01 01 02
+2026-11-26 00:14:24 erase query 10: d7 01 01 02
+2026-11-26 00:14:24 erase query 11: d7 00 01 02
+2026-11-26 00:14:24 erase finished: 136 sectors in at most 3.9 s (29 ms each)
+2026-11-26 00:14:25 F2 BEGIN sent
+2026-11-26 00:14:26 F1 without erase sent
+2026-11-26 00:14:27 data chunk 0 of 2167 sent
+2026-11-26 00:14:36 data chunk 500 of 2167 sent
+2026-11-26 00:14:45 data chunk 1000 of 2167 sent
+2026-11-26 00:14:55 data chunk 1500 of 2167 sent
+2026-11-26 00:15:04 data chunk 2000 of 2167 sent
+2026-11-26 00:15:07 all 2167 data chunks sent in 40.7 s
+2026-11-26 00:15:08 GIF bank query after the last chunk: d8 01 01 01
+2026-11-26 00:15:08 F2 END sent
+2026-11-26 00:15:08 GIF bank query after F2 END: d8 02 02 01
+2026-11-26 00:15:11 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 00:15:11 RESULT: ok
+2026-11-26 14:43:10 --- two-pass: ../media/numbered_300.gif: payload 561202 B, 300 frames, 100 ms/frame, 2193 data chunks, 138 sectors
+2026-11-26 14:43:10 chunks that would run as commands if the panel were not in upload mode: {'40 colour': [1, 6, 11, 802], 'AA save config': [3, 8], '02 mode := text': [4, 2117], 'EA template': [127, 292, 728], 'E6 effect': [153, 2115], 'E5 mode': [192], '01 redraw': [286, 1718, 1908], 'DF': [290], 'E3 sensors': [323], 'D8': [353], 'EB': [354, 400], 'D7': [402], 'ED': [410], 'E7 lcd on/off': [522]}
+2026-11-26 14:43:10 probe: 4e 4e 4e 01
+2026-11-26 14:43:11 before: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:43:11 GIF bank query before the upload: d8 02 02 01
+2026-11-26 14:43:12 F2 BEGIN sent
+2026-11-26 14:43:12 F1 with 138 sector erases sent
+2026-11-26 14:43:13 quiet exit sent
+2026-11-26 14:43:13 erase query 1: d7 01 02 01
+2026-11-26 14:43:13 erase query 2: d7 01 02 01
+2026-11-26 14:43:14 erase query 3: d7 01 02 01
+2026-11-26 14:43:16 erase query 10: d7 01 02 01
+2026-11-26 14:43:16 erase query 11: d7 00 02 01
+2026-11-26 14:43:16 erase finished: 138 sectors in at most 3.9 s (28 ms each)
+2026-11-26 14:43:17 F2 BEGIN sent
+2026-11-26 14:43:17 F1 without erase sent
+2026-11-26 14:43:18 data chunk 0 of 2193 sent
+2026-11-26 14:43:27 data chunk 500 of 2193 sent
+2026-11-26 14:43:37 data chunk 1000 of 2193 sent
+2026-11-26 14:43:46 data chunk 1500 of 2193 sent
+2026-11-26 14:43:56 data chunk 2000 of 2193 sent
+2026-11-26 14:43:59 all 2193 data chunks sent in 41.4 s
+2026-11-26 14:44:00 GIF bank query after the last chunk: d8 02 01 01
+2026-11-26 14:44:00 F2 END sent
+2026-11-26 14:44:01 GIF bank query after F2 END: d8 01 01 02
+2026-11-26 14:44:03 after: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:44:03 RESULT: ok
+2026-11-26 14:46:15 --- two-pass: ../media/badapple_full_2level.gif: payload 5242152 B, 2137 frames, 102 ms/frame, 20478 data chunks, 1280 sectors
+2026-11-26 14:46:15 chunks that would run as commands if the panel were not in upload mode: {'40 colour': [1, 6, 11, 16, 21, 26], 'ED': [2, 2075, 6452, 8258, 9988, 13898], 'AA save config': [3, 8, 13, 18, 23, 28], 'EB': [27, 1876, 4594, 6565, 8227, 14311], 'DF': [52, 2157, 7357], 'E5 mode': [77, 4184, 6397, 7359, 8251, 9693], 'F1 ERASE HEADER': [82, 1807, 6712, 14561, 17879], '01 redraw': [167, 185, 261, 309, 336, 343], '02 mode := text': [457, 487, 633, 775, 836, 952], 'D8': [1618, 3991, 6304, 8178, 11325, 13771], 'DE': [1645, 4154, 4773, 8493, 9080, 9947], 'E7 lcd on/off': [1716, 3881, 6279, 6562, 7360, 8062], 'E6 effect': [1721, 2096, 3846, 6440, 6451, 17769], '77 DEMO LATCH': [1723, 2708, 2801, 2872, 6129, 6277], 'E9': [1766, 2082, 8276, 13886, 13914, 14184], 'D7': [2131, 3002, 6436, 8655, 14111, 15246], 'E1 widgets': [2143, 4158, 6698, 6944, 8118, 13768], 'F2': [2219, 4208, 4613, 6165, 8440, 13944], 'E3 sensors': [2226, 5978, 6375, 6435, 6463, 13899], 'E8 I2C TIMEOUT': [3067, 5876, 9948, 14330], 'FA': [3980, 5028, 6713, 6771, 18265, 18626], 'EC': [3990, 4159, 4210, 6394, 6472, 6627], 'FB': [4129, 6434, 6450, 6508, 6675, 13528], 'F3 carousel': [4199, 6518, 6634, 6940, 14198, 17740], 'F4': [4402, 6601, 6666, 6941, 9377, 9435], 'F9 gif latch': [5238, 5872, 6781, 8863], 'EA template': [5719, 7361, 8320, 13863, 13958], 'D6': [6844, 6950, 6985, 9126, 18240, 19667]}
+2026-11-26 14:46:15 probe: 4e 4e 4e 01
+2026-11-26 14:46:16 before: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:46:16 GIF bank query before the upload: d8 01 01 02
+2026-11-26 14:46:16 F2 BEGIN sent
+2026-11-26 14:46:17 F1 with 1280 sector erases sent
+2026-11-26 14:46:17 quiet exit sent
+2026-11-26 14:46:18 erase query 1: d7 01 01 02
+2026-11-26 14:46:18 erase query 2: d7 01 01 02
+2026-11-26 14:46:18 erase query 3: d7 01 01 02
+2026-11-26 14:46:20 erase query 10: d7 01 01 02
+2026-11-26 14:46:24 erase query 20: d7 01 01 02
+2026-11-26 14:46:27 erase query 30: d7 01 01 02
+2026-11-26 14:46:30 erase query 40: d7 01 01 02
+2026-11-26 14:46:33 erase query 50: d7 01 01 02
+2026-11-26 14:46:36 erase query 60: d7 01 01 02
+2026-11-26 14:46:39 erase query 70: d7 01 01 02
+2026-11-26 14:46:42 erase query 80: d7 01 01 02
+2026-11-26 14:46:45 erase query 90: d7 01 01 02
+2026-11-26 14:46:48 erase query 100: d7 01 01 02
+2026-11-26 14:46:50 erase query 104: d7 00 01 02
+2026-11-26 14:46:50 erase finished: 1280 sectors in at most 32.7 s (26 ms each)
+2026-11-26 14:46:50 F2 BEGIN sent
+2026-11-26 14:46:51 F1 without erase sent
+2026-11-26 14:46:52 data chunk 0 of 20478 sent
+2026-11-26 14:47:01 data chunk 500 of 20478 sent
+2026-11-26 14:47:10 data chunk 1000 of 20478 sent
+2026-11-26 14:47:20 data chunk 1500 of 20478 sent
+2026-11-26 14:47:29 data chunk 2000 of 20478 sent
+2026-11-26 14:47:39 data chunk 2500 of 20478 sent
+2026-11-26 14:47:48 data chunk 3000 of 20478 sent
+2026-11-26 14:47:58 data chunk 3500 of 20478 sent
+2026-11-26 14:48:07 data chunk 4000 of 20478 sent
+2026-11-26 14:48:16 data chunk 4500 of 20478 sent
+2026-11-26 14:48:26 data chunk 5000 of 20478 sent
+2026-11-26 14:48:35 data chunk 5500 of 20478 sent
+2026-11-26 14:48:44 data chunk 6000 of 20478 sent
+2026-11-26 14:48:54 data chunk 6500 of 20478 sent
+2026-11-26 14:49:03 data chunk 7000 of 20478 sent
+2026-11-26 14:49:13 data chunk 7500 of 20478 sent
+2026-11-26 14:49:22 data chunk 8000 of 20478 sent
+2026-11-26 14:49:31 data chunk 8500 of 20478 sent
+2026-11-26 14:49:41 data chunk 9000 of 20478 sent
+2026-11-26 14:49:50 data chunk 9500 of 20478 sent
+2026-11-26 14:50:00 data chunk 10000 of 20478 sent
+2026-11-26 14:50:09 data chunk 10500 of 20478 sent
+2026-11-26 14:50:19 data chunk 11000 of 20478 sent
+2026-11-26 14:50:28 data chunk 11500 of 20478 sent
+2026-11-26 14:50:37 data chunk 12000 of 20478 sent
+2026-11-26 14:50:47 data chunk 12500 of 20478 sent
+2026-11-26 14:50:56 data chunk 13000 of 20478 sent
+2026-11-26 14:51:06 data chunk 13500 of 20478 sent
+2026-11-26 14:51:15 data chunk 14000 of 20478 sent
+2026-11-26 14:51:25 data chunk 14500 of 20478 sent
+2026-11-26 14:51:34 data chunk 15000 of 20478 sent
+2026-11-26 14:51:43 data chunk 15500 of 20478 sent
+2026-11-26 14:51:53 data chunk 16000 of 20478 sent
+2026-11-26 14:52:02 data chunk 16500 of 20478 sent
+2026-11-26 14:52:11 data chunk 17000 of 20478 sent
+2026-11-26 14:52:21 data chunk 17500 of 20478 sent
+2026-11-26 14:52:30 data chunk 18000 of 20478 sent
+2026-11-26 14:52:40 data chunk 18500 of 20478 sent
+2026-11-26 14:52:49 data chunk 19000 of 20478 sent
+2026-11-26 14:52:58 data chunk 19500 of 20478 sent
+2026-11-26 14:53:08 data chunk 20000 of 20478 sent
+2026-11-26 14:53:17 all 20478 data chunks sent in 385.1 s
+2026-11-26 14:53:17 GIF bank query after the last chunk: d8 01 01 01
+2026-11-26 14:53:17 F2 END sent
+2026-11-26 14:53:18 GIF bank query after F2 END: d8 02 02 01
+2026-11-26 14:53:20 after: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}; D7 d7 00 00 02
+2026-11-26 14:53:20 RESULT: ok

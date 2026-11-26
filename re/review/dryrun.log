@@ -1,0 +1,6 @@
+17:21:54 --- two-pass: text 'TEST': payload 4634 B, 3 frames, 255 ms/frame, 19 data chunks, 2 sectors
+17:21:54 chunks that would run as commands if the panel were not in upload mode: {'DF': [1], 'FA': [2], '01 redraw': [11, 14, 15]}
+17:21:54 F1 pass 1: f1 cb 55 ac 38 00 00 00 00 02 00 00 00 13 00 03 ff 01 00
+17:21:54 F1 pass 2: f1 cb 55 ac 38 00 00 00 00 02 00 00 00 13 00 03 ff 00 00
+17:21:54 quiet exit: 11 cb 55 ac 38 ab cd ef
+17:21:54 dry run: nothing sent

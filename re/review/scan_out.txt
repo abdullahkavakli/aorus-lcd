@@ -1,0 +1,126 @@
+0x01862 ldr r1, [pc, #0xec]  ; =0x20000104
+    0x018c4 asrs r7, r1, #4   <- ALU use (asrs)
+0x018ae ldr r0, [pc, #0xb8]  ; =0x20000021
+    0x018b0 strb r2, [r0]   <- HIT 0x20000021 size 1
+0x01cf2 ldr r4, [pc, #0x94]  ; =0x20000090
+    0x01d16 sub.w r2, r4, #0x80   <- ALU use (sub)
+0x01ed6 ldr r2, [pc, #0x148]  ; =0x20000090
+    0x01ed8 sub.w r4, r2, #0x80   <- ALU use (sub)
+0x01ee8 ldr r5, [pc, #0x138]  ; =0x20000118
+    0x01ef6 ldrb r0, [r5, r6]   <- REG-INDEXED base=0x20000118
+    0x01ef8 ldrb r2, [r5, r3]   <- REG-INDEXED base=0x20000118
+    0x01f66 add r6, r5   <- ALU use (add)
+    0x01f68 add r3, r5   <- ALU use (add)
+0x02038 ldr r5, [pc, #0x31c]  ; =0x20000010
+    0x02048 mov r0, r5   <- ALU use (mov)
+0x02060 ldr.w r8, [pc, #0x2f4]  ; =0x20000010
+    0x0206a add.w r8, r8, #0x80   <- ALU use (add)
+0x03966 ldr r6, [pc, #0x270]  ; =0x20000118
+    0x039dc strb r2, [r6, r0]   <- REG-INDEXED base=0x20000118
+    0x039e0 add.w lr, r0, r6   <- ALU use (add)
+0x03a20 ldr r1, [pc, #0x1c4]  ; =0x200000d8
+    0x03a2c strb r2, [r1, r0]   <- REG-INDEXED base=0x200000d8
+0x06f06 ldr r0, [pc, #0x28c]  ; =0x20000021
+    0x06f0e ldrb r1, [r0]   <- HIT 0x20000021 size 1
+0x07296 ldr r0, [pc, #0x290]  ; =0x20000021
+    0x0729a ldrb r1, [r0]   <- HIT 0x20000021 size 1
+0x073dc ldr r2, [pc, #0x14c]  ; =0x200000f0
+    0x0744e mov ip, r2   <- ALU use (mov)
+0x07658 ldr r1, [pc, #0x250]  ; =0x20000021
+    0x07660 ldrb r1, [r1]   <- HIT 0x20000021 size 1
+0x076ac ldr.w lr, [pc, #0x1f8]  ; =0x200000f0
+    0x076fc mov r8, lr   <- ALU use (mov)
+    0x07742 mov lr, r8   <- ALU use (mov)
+0x0839c ldr r0, [pc, #0x358]  ; =0x20000021
+    0x0839e strb r5, [r0]   <- HIT 0x20000021 size 1
+0x0840c ldr r0, [pc, #0x2e8]  ; =0x20000021
+    0x0840e strb r5, [r0]   <- HIT 0x20000021 size 1
+0x084f6 ldr.w r8, [pc, #0x25c]  ; =0x20000118
+    0x08500 strb.w r2, [r8, r0]   <- REG-INDEXED base=0x20000118
+    0x08510 add r0, r8   <- ALU use (add)
+0x0854a ldr r7, [pc, #0x208]  ; =0x20000118
+    0x08554 strb r3, [r7, r0]   <- REG-INDEXED base=0x20000118
+    0x08566 add r0, r7   <- ALU use (add)
+0x0888a ldr.w ip, [pc, #0x2f8]  ; =0x20000118
+    0x08892 strb.w r7, [ip, r3]   <- REG-INDEXED base=0x20000118
+    0x08898 add r3, ip   <- ALU use (add)
+0x08d94 ldr r0, [pc, #0x2c8]  ; =0x20000021
+    0x08d96 strb r5, [r0]   <- HIT 0x20000021 size 1
+0x08de4 ldr r1, [pc, #0x2a0]  ; =0x200000d8
+    0x08dfa strb r6, [r1, r0]   <- REG-INDEXED base=0x200000d8
+    0x08e0a add.w ip, r1, r0   <- ALU use (add)
+0x090e2 ldr r0, [pc, #0xd0]  ; =0x20000021
+    0x090e4 strb r5, [r0]   <- HIT 0x20000021 size 1
+0x09100 ldr r1, [pc, #0xbc]  ; =0x2000002a
+    0x0913e ldrb r5, [r1, r0]   <- REG-INDEXED base=0x2000002a
+0x09356 ldr r4, [pc, #0x44]  ; =0x20000010
+    0x09384 ldrb r0, [r4, #0x11]   <- HIT 0x20000021 size 1
+    0x0938a strb r0, [r4, #0x11]   <- HIT 0x20000021 size 1
+    0x09390 strb r5, [r4, #0x11]   <- HIT 0x20000021 size 1
+0x093a8 ldr r1, [pc, #0x1e0]  ; =0x200000d8
+    0x093ac sub.w r4, r1, #0xc8   <- ALU use (sub)
+    0x093b4 ldrb r0, [r1, r3]   <- REG-INDEXED base=0x200000d8
+    0x093c0 ldrb r5, [r1, r0]   <- REG-INDEXED base=0x200000d8
+    0x093e4 mov sb, r1   <- ALU use (mov)
+    0x093e8 ldrb r5, [r1, r0]   <- REG-INDEXED base=0x200000d8
+    0x09426 mov r8, sb   <- ALU use (mov)
+    0x0942a ldrb.w r7, [r8, r5]   <- REG-INDEXED base=0x200000d8
+    0x09472 strb.w ip, [r4, #0x11]   <- HIT 0x20000021 size 1
+0x093e6 ldr r3, [pc, #0x1a4]  ; =0x200000d8
+    0x093ec subs r3, #0x48   <- ALU use (subs)
+0x093ea ldr r1, [pc, #0x1a0]  ; =0x200000d8
+    0x093ee subs r1, #0xc8   <- ALU use (subs)
+0x0959a ldr r4, [pc, #0x80]  ; =0x20000010
+    0x0959e add.w r5, r4, #0x80   <- ALU use (add)
+0x0965a ldr r4, [pc, #0x44]  ; =0x20000010
+    0x09688 ldrb r0, [r4, #0x11]   <- HIT 0x20000021 size 1
+    0x09690 strb r0, [r4, #0x11]   <- HIT 0x20000021 size 1
+    0x09694 strb r5, [r4, #0x11]   <- HIT 0x20000021 size 1
+0x096ac ldr r5, [pc, #0xc4]  ; =0x20000010
+    0x096da ldrb r0, [r5, #0x11]   <- HIT 0x20000021 size 1
+    0x096e0 strb r0, [r5, #0x11]   <- HIT 0x20000021 size 1
+    0x096e6 strb r4, [r5, #0x11]   <- HIT 0x20000021 size 1
+    0x096e8 ldrb r0, [r5, #0x11]   <- HIT 0x20000021 size 1
+0x098c6 ldr r7, [pc, #0x80]  ; =0x20000090
+    0x098ca subs r7, #0x80   <- ALU use (subs)
+0x09d8e ldr.w fp, [pc, #0x31c]  ; =0x20000090
+    0x09da2 sub.w r6, fp, #0x80   <- ALU use (sub)
+0x09e0a ldr r2, [pc, #0x2d4]  ; =0x20000118
+    0x09e2c subs r2, #0x5e   <- ALU use (subs)
+0x0a206 ldr r1, [pc, #0x98]  ; =0x20000010
+    0x0a208 mov r2, r1   <- ALU use (mov)
+0x0a68e ldr r4, [pc, #0xf4]  ; =0x20000090
+    0x0a6e2 ldrd r1, r0, [r4, #0x28]   <- block access
+0x0a79c ldr r4, [pc, #0xe8]  ; =0x20000090
+    0x0a7de ldrd r1, r0, [r4, #0x28]   <- block access
+0x0a8a6 ldr.w r8, [pc, #0x16c]  ; =0x20000090
+    0x0a8f2 sub.w r0, r8, #0x80   <- ALU use (sub)
+    0x0a902 ldrd r1, r0, [r8, #0x28]   <- block access
+0x0aa34 ldr.w r8, [pc, #0x268]  ; =0x20000090
+    0x0aa9e strd r4, r0, [r8, #0x34]   <- block access
+    0x0aae0 mov r1, r8   <- ALU use (mov)
+    0x0ab16 mov r1, r8   <- ALU use (mov)
+0x0ac20 ldr r0, [pc, #0x7c]  ; =0x20000090
+    0x0ac26 subs r0, #0x80   <- ALU use (subs)
+0x0adde ldr r1, [pc, #0x98]  ; =0x20000010
+    0x0ade0 mov r2, r1   <- ALU use (mov)
+0x0b4ea ldr r6, [pc, #0x58]  ; =0x20000020
+    0x0b54c push.w {r4, r5, r6, r7, r8, sb, sl, lr}   <- block access
+0x0b6ea ldr.w r8, [pc, #0x6c]  ; =0x20000020
+    0x0b760 push.w {r0, r1, r2, r3, r4, r5, r6, r7, r8, sb, sl, fp, lr}   <- block access
+0x0b92a ldr r6, [pc, #0x5c]  ; =0x20000020
+    0x0b990 push {r4, r5, r6, lr}   <- block access
+0x0bd70 ldr r4, [pc, #0x284]  ; =0x20000118
+    0x0bdd8 adds r3, r1, r4   <- ALU use (adds)
+    0x0bde4 ldrb r7, [r4, r1]   <- REG-INDEXED base=0x20000118
+0x0be26 ldr r2, [pc, #0x1e0]  ; =0x200000d8
+    0x0be34 ldrb r3, [r2, r1]   <- REG-INDEXED base=0x200000d8
+0x0c486 ldr r1, [pc, #0x98]  ; =0x20000010
+    0x0c488 mov r2, r1   <- ALU use (mov)
+0x0ccf0 ldr.w sb, [pc, #0x288]  ; =0x20000010
+    0x0cd02 add.w sb, sb, #0x80   <- ALU use (add)
+0x0ce0c ldr r0, [pc, #0x16c]  ; =0x20000010
+    0x0ce0e adds r0, #0xc4   <- ALU use (adds)
+0x0cf6e ldr r0, [pc, #0xc]  ; =0x20000010
+    0x0cf70 adds r0, #0xc4   <- ALU use (adds)
+    0x0cf74 ands r0, r0   <- ALU use (ands)

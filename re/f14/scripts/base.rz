@@ -1,0 +1,17 @@
+# base analysis for the F1.4 image (mapped at 0x1000, thumb/cortex-m)
+e asm.lines=false
+e asm.bytes=true
+e asm.cmt.right=true
+f vec.reset 0 @ 0x1154
+f vec.nmi 0 @ 0x11c8
+f vec.hardfault 0 @ 0x7c60
+f vec.irq41_bftm0 0 @ 0x181c
+f vec.irq44_i2c1 0 @ 0x7c80
+af @ 0x1154
+af @ 0x11c8
+af @ 0x7c60
+af @ 0x181c
+af @ 0x7c80
+aaa
+aac
+aar

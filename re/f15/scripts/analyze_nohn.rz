@@ -1,0 +1,17 @@
+e asm.lines=false
+e asm.bytes=false
+f entry.reset @ 0x1154
+f isr.nmi @ 0x11c8
+f isr.hardfault @ 0x7c60
+f isr.irq41 @ 0x181c
+f isr.irq44 @ 0x7c80
+f isr.default @ 0x11da
+af @ 0x1154
+af @ 0x1160
+af @ 0x7c60
+af @ 0x181c
+af @ 0x7c80
+af @ 0xc260
+af @ 0x11fc
+aaa
+aac

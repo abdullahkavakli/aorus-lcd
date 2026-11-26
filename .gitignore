@@ -1,0 +1,35 @@
+# Python and test caches
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Local installs (tools/README.md); only that note and the environment script are kept.
+/tools/*
+!/tools/README.md
+!/tools/rea-env.sh
+
+# Gigabyte's firmware is not part of this repository and must not be added to it:
+# its updaters, the images taken out of them, and the images built from those.
+# firmware/README.md says how to get them.
+/firmware/*
+!/firmware/README.md
+/re/f14/lcd_f14.bin
+/re/f15/lcd_f15.bin
+/re/patch/out/*.bin
+
+# Videos, and the frames and GIFs made from them, stay local too (media/README.md).
+/media/*
+!/media/README.md
+!/media/numbered_300.gif
+
+# What the analysis scripts under re/ write: listings and dumps of Gigabyte's firmware.
+/re/f14/evidence/
+/re/f15/evidence/
+/re/f14/payloads/
+/re/f14/init_ram.txt
+/re/f15/rwdata_init.bin
+/re/f15/listing_f15_functions.txt
+*.lst

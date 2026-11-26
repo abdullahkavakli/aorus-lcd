@@ -1,0 +1,17 @@
+== byte 100 of chunk 2133 lost; the project's code
+   code says : TransportError: timeout (the panel has no reply to send)
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data NOT the payload; F2 END sent 0x; bank 1 flags (1, 1) raw mode 6 upload mode 0 count 300 loading 1 demo latch 0; restarts 0; 44 s
+   log tail  :
+     data chunk 1000 of 2193 sent
+     data chunk 1500 of 2193 sent
+     data chunk 2000 of 2193 sent
+     all 2193 data chunks sent in 36.2 s
+== byte 100 of chunk 2133 lost; with the bank query repeated once (not the project's code)
+   code says : no error: the upload counts as good
+   panel has : 138 erases, 2193 of 2193 chunks programmed, data NOT the payload; F2 END sent 1x; bank 2 flags (2, 1) raw mode 6 upload mode 0 count 300 loading 0 demo latch 0; restarts 0; 46 s
+   log tail  :
+     GIF bank query after the last chunk failed (timeout (the panel has no reply to send)); repeated
+     GIF bank query after the last chunk: d8 01 01 01
+     F2 END sent
+     GIF bank query after F2 END: d8 02 02 01
+exit=0

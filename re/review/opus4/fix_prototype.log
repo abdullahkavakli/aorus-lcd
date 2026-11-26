@@ -1,0 +1,39 @@
+== 2 sectors
+  healthy, flags normal                        code: ok
+                                               panel: 2 erases, 16 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: True
+  bank query before END lost (leaves 1, 1)     code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 2 erases, 16 programs, bank 2 flags (1, 1); the two F1 identical but byte 17: True
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 16 programs, bank 1 flags (1, 2); the two F1 identical but byte 17: False
+  bank query before END lost again             code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 2 erases, 16 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: True
+  panel misses the first F1 (finding 3)        code: FAILED: the panel reports no erase in progress
+                                               panel: 0 erases, 0 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: False
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 16 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: False
+== 20 sectors
+  healthy, flags normal                        code: ok
+                                               panel: 20 erases, 304 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: True
+  bank query before END lost (leaves 1, 1)     code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 20 erases, 304 programs, bank 2 flags (1, 1); the two F1 identical but byte 17: True
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 304 programs, bank 1 flags (1, 2); the two F1 identical but byte 17: False
+  bank query before END lost again             code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 20 erases, 304 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: True
+  panel misses the first F1 (finding 3)        code: FAILED: the panel reports no erase in progress
+                                               panel: 0 erases, 0 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: False
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 304 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: False
+== 50 sectors
+  healthy, flags normal                        code: ok
+                                               panel: 50 erases, 784 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: True
+  bank query before END lost (leaves 1, 1)     code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 50 erases, 784 programs, bank 2 flags (1, 1); the two F1 identical but byte 17: True
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 784 programs, bank 1 flags (1, 2); the two F1 identical but byte 17: False
+  bank query before END lost again             code: FAILED: timeout (the panel has no reply to send)
+                                               panel: 50 erases, 784 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: True
+  panel misses the first F1 (finding 3)        code: FAILED: the panel reports no erase in progress
+                                               panel: 0 erases, 0 programs, bank 1 flags (1, 1); the two F1 identical but byte 17: False
+  healthy, after that                          code: ok
+                                               panel: 51 erases, 784 programs, bank 2 flags (2, 1); the two F1 identical but byte 17: False

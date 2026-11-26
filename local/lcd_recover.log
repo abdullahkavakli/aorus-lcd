@@ -1,0 +1,102 @@
+21:08:38 --- check
+21:08:38 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0
+21:08:38 image f14: F1.4, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7298 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7)
+21:08:38 image f15: F1.5, 58328 bytes, sha256 ok, CRC16 0x3ba1, header a1 3b 0c 1a b0 e3 00 00, flash = 7298 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7)
+21:08:38 panel state at 100 kHz: app
+21:08:38 panel status: {'firmware': '1.4', 'mode': 6, 'on': True, 'widgets': ['temp', 'clock', 'usage', 'fan', 'vram_clock', 'vram'], 'interval': 2}
+21:08:38 restart would send: 01 81 fe 7e 04 00 f1 ca to 0x61, then 02 81 fd 7e to the bootloader
+21:08:38 check only: nothing was written
+21:10:55 --- restart --yes
+21:10:55 before: {'firmware': '1.4', 'mode': 6, 'on': True, 'widgets': ['temp', 'clock', 'usage', 'fan', 'vram_clock', 'vram'], 'interval': 2}
+21:10:55 panel state: app
+21:10:55 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+21:10:56 firmware acked 01 5a fe a5; bootloader answers at 0x22
+21:10:56 asking the bootloader to start the firmware (nothing is erased)
+21:10:56 bootloader replied 01 5a fe a5
+21:10:56 firmware is running again
+21:10:59 after: {'firmware': '1.4', 'mode': 1, 'on': True, 'widgets': ['temp', 'clock', 'usage', 'fan', 'vram_clock', 'vram', 'fps', 'power'], 'interval': 4}
+21:47:28 --- flash --image gif16
+21:47:28 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.4 + long-GIF patch, 58328 bytes, 7298 bus writes
+2026-11-22 22:23:32 --- check
+2026-11-22 22:23:32 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0
+2026-11-22 22:23:32 image f14: F1.4, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-22 22:23:32 image f15: F1.5, 58328 bytes, sha256 ok, CRC16 0x3ba1, header a1 3b 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-22 22:23:32 image gif16: F1.4 + long-GIF patch, 58328 bytes, sha256 ok, CRC16 0xc560, header 60 c5 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-22 22:23:32 panel at 100 kHz: the firmware is running (0x61 answers)
+2026-11-22 22:23:32 panel status: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-22 22:23:32 restart would send: 01 81 fe 7e 04 00 f1 ca to 0x61, then 02 81 fd 7e to the bootloader
+2026-11-22 22:23:32 check only: nothing was written
+2026-11-22 22:23:39 --- flash --image f14 --yes
+2026-11-22 22:23:39 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.4, 58328 bytes, 7297 bus writes
+2026-11-22 22:23:39 panel: the firmware is running (0x61 answers)
+2026-11-22 22:23:39 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-22 22:23:39 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-22 22:23:40 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-22 22:23:40 writing F1.4 through the bootloader at 0x22; do not power off
+2026-11-22 22:23:49   2732/7297
+2026-11-22 22:23:59   6167/7297
+2026-11-22 22:24:03   7297/7297
+2026-11-22 22:24:03 all 7297 writes done; the bootloader reported ready after each
+2026-11-22 22:24:03 asking the bootloader to start the firmware
+2026-11-22 22:24:03 bootloader replied 01 5a fe a5
+2026-11-22 22:24:03 firmware is running
+2026-11-22 22:24:05 after: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-22 22:32:21 --- flash --image f15-gif16
+2026-11-22 22:32:21 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.5 + long-GIF patch, 58328 bytes, 7297 bus writes
+2026-11-22 22:32:21 stopped: this rewrites the panel firmware; re-run with --yes
+2026-11-26 14:33:54 --- check
+2026-11-26 14:33:54 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0
+2026-11-26 14:33:54 image f14: F1.4, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:33:54 image f15: F1.5, 58328 bytes, sha256 ok, CRC16 0x3ba1, header a1 3b 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:33:55 image f14-gif16: F1.4 + long-GIF patch, 58328 bytes, sha256 ok, CRC16 0xc560, header 60 c5 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:33:55 image f15-gif16: F1.5 + long-GIF patch, 58328 bytes, sha256 ok, CRC16 0xbba1, header a1 bb 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:33:55 image f14-erase-test: F1.4 erase test, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:33:55 panel at 100 kHz: the firmware is running (0x61 answers)
+2026-11-26 14:33:55 panel status: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:33:55 restart would send: 01 81 fe 7e 04 00 f1 ca to 0x61, then 02 81 fd 7e to the bootloader
+2026-11-26 14:33:55 check only: nothing was written
+2026-11-26 14:34:03 --- flash --image f14-erase-test --yes
+2026-11-26 14:34:03 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.4 erase test, 58328 bytes, 7297 bus writes
+2026-11-26 14:34:03 panel: the firmware is running (0x61 answers)
+2026-11-26 14:34:04 before: {'firmware': '1.4', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:34:04 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-26 14:34:04 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-26 14:34:04 writing F1.4 erase test through the bootloader at 0x22; do not power off
+2026-11-26 14:34:13   2267/7297
+2026-11-26 14:34:23   4885/7297
+2026-11-26 14:34:32   7297/7297
+2026-11-26 14:34:32 all 7297 writes done; the bootloader reported ready after each
+2026-11-26 14:34:32 bootloader status replies: 01 5a fe a5 x 7297
+2026-11-26 14:34:32 asking the bootloader to start the firmware
+2026-11-26 14:34:32 bootloader replied 01 5a fe a5
+2026-11-26 14:34:33 firmware is running
+2026-11-26 14:34:35 after: {'firmware': '1.6', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:34:35 the panel reports version 1.6, as F1.4 erase test should
+2026-11-26 14:36:55 --- check
+2026-11-26 14:36:55 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0
+2026-11-26 14:36:55 image f14: F1.4, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:36:55 image f15: F1.5, 58328 bytes, sha256 ok, CRC16 0x3ba1, header a1 3b 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:36:56 image f14-gif16: F1.4 + long-GIF patch, 58328 bytes, sha256 ok, CRC16 0xc560, header 60 c5 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:36:56 image f15-gif16: F1.5 + long-GIF patch, 58328 bytes, sha256 ok, CRC16 0xbba1, header a1 bb 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:36:56 image f14-erase-test: F1.4 erase test, 58328 bytes, sha256 ok, CRC16 0x4560, header 60 45 0c 1a b0 e3 00 00, flash = 7297 bus writes (erase 0x1000..0xefff, program 0x1000..0xf3d7), then the start command
+2026-11-26 14:36:56 panel at 100 kHz: the firmware is running (0x61 answers)
+2026-11-26 14:36:56 panel status: {'firmware': '1.6', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:36:56 restart would send: 01 81 fe 7e 04 00 f1 ca to 0x61, then 02 81 fd 7e to the bootloader
+2026-11-26 14:36:56 check only: nothing was written
+2026-11-26 14:37:04 --- flash --image f15-gif16 --yes
+2026-11-26 14:37:04 GPU: NVIDIA GeForce RTX 5090 [1458:41b5] at 0000:01:00.0; image F1.5 + long-GIF patch, 58328 bytes, 7297 bus writes
+2026-11-26 14:37:04 panel: the firmware is running (0x61 answers)
+2026-11-26 14:37:04 before: {'firmware': '1.6', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:37:04 asking the firmware to reboot into its bootloader: 01 81 fe 7e 04 00 f1 ca
+2026-11-26 14:37:04 firmware acked 01 5a fe a5; bootloader answers at 0x22
+2026-11-26 14:37:04 writing F1.5 + long-GIF patch through the bootloader at 0x22; do not power off
+2026-11-26 14:37:14   2151/7297
+2026-11-26 14:37:24   4948/7297
+2026-11-26 14:37:33   7297/7297
+2026-11-26 14:37:33 all 7297 writes done; the bootloader reported ready after each
+2026-11-26 14:37:33 bootloader status replies: 01 5a fe a5 x 7297
+2026-11-26 14:37:33 asking the bootloader to start the firmware
+2026-11-26 14:37:33 bootloader replied 01 5a fe a5
+2026-11-26 14:37:33 firmware is running
+2026-11-26 14:37:35 after: {'firmware': '1.5', 'mode': 5, 'on': True, 'widgets': [], 'interval': 0}
+2026-11-26 14:37:35 the panel reports version 1.5, as F1.5 + long-GIF patch should
