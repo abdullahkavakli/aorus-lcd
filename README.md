@@ -159,4 +159,6 @@ Not affiliated with Gigabyte or NVIDIA. AORUS and LCD Edge View are Gigabyte tra
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+GPL-3.0-or-later, see [LICENSE](LICENSE). Parts of the code come from MIT-licensed
+projects (see Credits); their notices are in [NOTICE](NOTICE). `extras/` stays under its
+own MIT licence.

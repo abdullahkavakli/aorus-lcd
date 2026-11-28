@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,8 @@ name = "aorus-lcd"
 dynamic = ["version"]
 description = "Gigabyte AORUS RTX 5090 Master LCD Edge View on Linux: images, GIFs, logos, live GPU stats, firmware recovery"
 readme = "README.md"
-license = "MIT"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
 requires-python = ">=3.11"
 dependencies = ["Pillow>=10"]
 keywords = ["gigabyte", "aorus", "lcd", "edge-view", "rtx-5090", "nvidia", "linux", "i2c", "gpu"]
