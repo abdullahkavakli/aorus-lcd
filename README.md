@@ -21,6 +21,14 @@ The stock firmware stops at 256 frames, about 26 seconds.
 
 ## What this version adds
 
+| | Before | Now |
+|---|---|---|
+| Longest animation | 25.6 seconds (256 frames at 10 per second) | 3 min 38 s played on a real card; about 11 minutes fits* |
+| Largest upload | about 1.7 MB | 5.24 MB done; up to 16 MB |
+
+\* For black-and-white video like Bad Apple!!, at 10 frames per second. Grey or detailed
+video takes more space per frame, so less fits. Only 3 min 38 s has been tried.
+
 - **Large uploads work.** On the STEALTH ICE, uploads above about 1.7 MB used to fail. The
   tool now asks the screen when it is ready instead of guessing, so any size works.
 - **GIFs longer than 256 frames.** A small, tested change to the screen's firmware (99
@@ -88,8 +96,10 @@ blocks and asks the screen when it is ready, so uploads of any size work.
 
 **How long can a GIF be on the AORUS LCD Edge View?**
 On the stock firmware, 256 frames: about 26 seconds at 10 frames per second. With the
-firmware change in this repository, up to 65,535 frames. Each frame can last at most
-255 ms, and one GIF can be up to 16 MB on the screen.
+firmware change in this repository, the limit is space: one GIF can use up to 16 MB on
+the screen. That is about 11 minutes of black-and-white video like Bad Apple!! at 10
+frames per second, or about 23 minutes at 5. Grey or detailed video fits less. The
+longest tried so far is 3 minutes 38 seconds. Each frame can last at most 255 ms.
 
 **Is Gigabyte's firmware included?**
 No. You download it from Gigabyte's support page. [firmware/README.md](firmware/README.md)

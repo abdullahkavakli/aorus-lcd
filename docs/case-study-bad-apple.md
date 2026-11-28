@@ -154,6 +154,28 @@ From `local/upload_song.out` (2026-11-26):
 The screen then played the whole song, past frame 256 and to the end. Nothing can read the
 screen's flash back, so watching it once to the end is the final check.
 
+## How long could it be?
+
+Before, the stock firmware allowed 256 frames: 25.6 seconds at 10 frames per second, or
+65 seconds at the slowest frame rate the screen takes. Now the limit is space, not frame
+count. One GIF can use up to 16 MB of the screen's flash, and the song used 5.24 MB, about
+2.45 KB per frame. At that rate:
+
+| Frame rate | Fits in 16 MB |
+|---|---|
+| 10 per second (as the song) | about 11.6 minutes |
+| 5 per second | about 23 minutes |
+| about 4 per second (255 ms, the slowest) | about 29 minutes |
+
+Each frame is compressed on its own, so the size per frame does not depend on the frame
+rate; it depends on the picture. Grey or detailed video needs more space per frame, so
+less fits. A full 16 MB upload would take about 23 minutes.
+
+These are estimates. The longest animation tried is the song itself, 3 min 38 s and
+5.24 MB. The 16 MB assumes the screen's GIF flash chip is 32 MB, which was inferred from
+the firmware, not measured. The patched frame counter itself would allow 65,535 frames
+(about 109 minutes at 10 per second), but the space runs out long before that.
+
 ## What we learned
 
 - **Measure before you blame size.** The failures looked like "uploads longer than a minute
