@@ -38,7 +38,7 @@ powered off at the supply, or leave firmware on it that Linux cannot repair.
 | `re/f14/`, `re/f15/` | Static analysis of LCD firmware F1.4 and F1.5 (`REPORT.md` in each) |
 | `re/patch/` | The patch for GIFs of more than 256 frames, its builders and emulator test |
 | `re/review/` | Independent review reports and their check scripts |
-| `docs/` | Tool reference, step-by-step guide, Bad Apple!! case study |
+| `docs/` | Tool reference, step-by-step guide, Bad Apple!! case study; `docs/img/` holds the frame-rate comparison GIF (`local/fps_compare_gif.py`) |
 | `firmware/`, `media/` | Empty but for instructions; the reader supplies Gigabyte's files and videos |
 | `extras/aorus_lcd_fw_update/` | Bootloader-entry module from jfrmorales/aorus-lcd-extras (MIT) |
 | `tools/` | Local installs, not in git; `tools/README.md` lists them |

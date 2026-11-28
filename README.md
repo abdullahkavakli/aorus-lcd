@@ -30,6 +30,12 @@ The stock firmware stops at 256 frames, about 26 seconds.
 per second the motion is no longer smooth. Grey or detailed video takes more space per
 frame, so less fits. Only 3 min 38 s has been tried.
 
+![The same animation at 10 frames per second (smooth) and at 4 frames per second (choppy), side by side, at the size of the AORUS LCD Edge View screen](docs/img/fps-10-vs-4.gif)
+
+*Why 10 frames per second: the same motion at 10 (left) and at 4 frames per second
+(right). Fewer frames per second would fit more minutes, but the motion jumps. An
+illustration drawn by `local/fps_compare_gif.py`, not a recording of the screen.*
+
 - **Large uploads work.** On the STEALTH ICE, uploads above about 1.7 MB used to fail. The
   tool now asks the screen when it is ready instead of guessing, so any size works.
 - **GIFs longer than 256 frames.** A small, tested change to the screen's firmware (99

@@ -171,6 +171,11 @@ Below 10 frames per second the motion is no longer smooth. The 53-second version
 step 4, at about 4 per second, looked choppy, and the owner went back to 10 per second.
 So the useful figure is about 11 minutes.
 
+![The same animation at 10 frames per second (smooth) and at 4 frames per second (choppy), side by side](img/fps-10-vs-4.gif)
+
+*The same motion at 10 (left) and at 4 frames per second (right), at the screen's size.
+An illustration drawn by `local/fps_compare_gif.py`, not a recording of the screen.*
+
 Each frame is compressed on its own, so the size per frame does not depend on the frame
 rate; it depends on the picture. Grey or detailed video needs more space per frame, so
 less fits. A full 16 MB upload would take about 23 minutes.
