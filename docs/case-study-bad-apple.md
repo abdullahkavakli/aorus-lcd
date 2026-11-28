@@ -161,11 +161,15 @@ Before, the stock firmware allowed 256 frames: 25.6 seconds at 10 frames per sec
 count. One GIF can use up to 16 MB of the screen's flash, and the song used 5.24 MB, about
 2.45 KB per frame. At that rate:
 
-| Frame rate | Fits in 16 MB |
-|---|---|
-| 10 per second (as the song) | about 11.6 minutes |
-| 5 per second | about 23 minutes |
-| about 4 per second (255 ms, the slowest) | about 29 minutes |
+| Frame rate | Fits in 16 MB | Motion |
+|---|---|---|
+| 10 per second (as the song) | about 11.6 minutes | smooth |
+| 5 per second | about 23 minutes | not smooth |
+| about 4 per second (255 ms, the slowest) | about 29 minutes | not smooth |
+
+Below 10 frames per second the motion is no longer smooth. The 53-second version of
+step 4, at about 4 per second, looked choppy, and the owner went back to 10 per second.
+So the useful figure is about 11 minutes.
 
 Each frame is compressed on its own, so the size per frame does not depend on the frame
 rate; it depends on the picture. Grey or detailed video needs more space per frame, so
