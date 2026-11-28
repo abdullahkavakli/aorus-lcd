@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aorus-lcd"
 dynamic = ["version"]
-description = "Gigabyte AORUS RTX 5090 Master LCD Edge View on Linux: images, GIFs, logos, live GPU stats, firmware recovery"
+description = "Gigabyte AORUS RTX 5090 LCD Edge View on Linux (MASTER, STEALTH ICE): images, long GIFs, logos, live GPU stats, firmware recovery"
 readme = "README.md"
 license = "GPL-3.0-or-later"
 license-files = ["LICENSE", "NOTICE"]
@@ -28,7 +28,8 @@ test = ["pytest"]
 aorus-lcd = "aorus_lcd.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/c-drew/gigabyte-aorus-lcd-linux"
+Homepage = "https://github.com/abdullahkavakli/aorus-lcd"
+Issues = "https://github.com/abdullahkavakli/aorus-lcd/issues"
 
 [tool.setuptools.packages.find]
 include = ["aorus_lcd*"]

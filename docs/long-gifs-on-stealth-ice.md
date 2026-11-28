@@ -62,7 +62,7 @@ in one byte; the patch replaces that one handler, 99 bytes, with one that counts
 Every block of commands below starts in the repository root and returns to it.
 
 ```
-git clone <this repository> aorus-lcd && cd aorus-lcd
+git clone https://github.com/abdullahkavakli/aorus-lcd && cd aorus-lcd
 pip install --target tools pytest keystone-engine unicorn capstone dnfile
 pip install --no-deps --target tools imageio-ffmpeg
 PYTHONPATH=tools python3 -m pytest -q tests

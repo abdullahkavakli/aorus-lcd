@@ -11,7 +11,7 @@ Requirements: Python 3.11+, Pillow, the NVIDIA driver (open or proprietary), and
 `rsvg-convert` (librsvg) for SVG logos.
 
 ```bash
-git clone <this repository> aorus-lcd
+git clone https://github.com/abdullahkavakli/aorus-lcd
 cd aorus-lcd
 python3 -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/aorus-lcd status
