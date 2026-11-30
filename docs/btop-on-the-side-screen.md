@@ -39,18 +39,25 @@ On 2026-11-29, on the card of this work:
   answered `01 5a fe a5` (ready) every time, and the panel then reported version 1.5 with
   the drawing command (`exit=0`). `mode 5` brought the GIF back, as before.
 - The card's owner ran `python3 -m aorus_lcd btop --log-updates` and confirmed by eye that
-  it works. No log and no timings were kept, and nothing was noted about colours or flicker.
+  it works. Nothing was noted about colours or flicker.
+- Left running in the background, it drew btop for 14 hours without one failure in its
+  log, and `kill -TERM` then stopped it cleanly: "stopped; the earlier mode is back", and
+  `status` showed mode 5 (the GIF).
+
+On 2026-11-30, on the same card:
+
+- **The speed.** A 30-second run with `--log-updates` at the default 1000 ms logged 59
+  updates. The first full repaint took 38 frames of 256 bytes in 0.38 s. An update took
+  1 frame (median) to 4 frames (most), 22 ms (median) to 49 ms (most). One frame takes
+  about 10 ms on the bus, the closing empty frame included. So at 1000 ms the bus is busy
+  for about 2 to 5 % of the time, and the interval could go a good deal lower.
+- **The fallback.** btop was started, killed after 10 s with `kill -9` (no clean stop),
+  and `status` was asked about once a second. It showed mode 8 ("drawing from the
+  computer") until 8.7 s after the kill, and mode 5 (the GIF) at 9.8 s: the panel went
+  back by itself, as the 10 s keep-alive says. No btop process was left behind.
 
 **Not tried on a real panel yet:**
 
-- **The fallback.** If the computer stops sending, the panel should go back to its
-  earlier mode by itself after 10 seconds. This works in the emulator, which runs the
-  firmware image itself (`re/patch/emu_test_btop.py`, check 9, and
-  `tests/test_btop_end_to_end.py`). It has not been seen on the panel.
-- **The speed.** How long one update takes on the real bus is not measured, so the
-  shortest safe interval is not known. The default of 1000 ms should leave room: a
-  typical update is 4 frames of 256 bytes, a full repaint 31, and one frame takes about
-  6 ms on the bus.
 - **The way back to `f15-gif16`.** The write itself is the same one that put `f15-gif16`
   on this panel the first time, and every byte that `f15-btop` changes lies in the area the
   bootloader erases. But writing `f15-gif16` over `f15-btop` has not been done.
@@ -168,8 +175,8 @@ answering, for example while it restarts, the command keeps trying, and gives up
 Every frame carries a keep-alive time: five update intervals, but at least 10 seconds
 (10 s with the default interval). If the panel accepts no frame for that long, because
 the program was killed, crashed or the computer hangs, it goes back to the mode it showed
-before by itself. So a lost program leaves the GIF, not a frozen btop picture. This is the
-fallback that has not been tried on a real panel yet.
+before by itself. So a lost program leaves the GIF, not a frozen btop picture. On the
+real panel, after `kill -9`, the GIF was back 9.8 s later.
 
 ## What to check by eye
 

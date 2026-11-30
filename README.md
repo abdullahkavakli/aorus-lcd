@@ -94,8 +94,9 @@ On the STEALTH ICE the side screen can also show [btop](https://github.com/arist
 live: its CPU box, with the load of every CPU thread, the CPU and GPU load and their
 temperatures, redrawn about once a second. This needs one more small firmware change on
 top of the long-GIF one: a command that draws straight on the screen, without writing to
-its flash memory. It runs on one card. A few things have not been tried there yet; the guide
-lists them.
+its flash memory. It runs on one card: an update takes about 20 ms, and if the program
+dies, the GIF comes back by itself after 10 seconds. One thing has not been tried there yet
+(writing the long-GIF firmware back over it); the guide says so.
 
 *The picture was made on a computer with the same drawing code; it is not a photo of
 the screen.*

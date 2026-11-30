@@ -352,9 +352,15 @@ full repaint.
 - 2026-11-29: `f15-btop` was written over `f15-gif16` (7,297 of 7,297 bus writes, every
   bootloader reply `01 5a fe a5`; afterwards version 1.5 with the drawing mark). `mode 5`
   brought the GIF back. The owner ran `aorus-lcd btop --log-updates` and confirmed by eye
-  that it works; no log or timings were kept.
-- Not tried on the panel: the keep-alive fallback, the time per update, and writing
-  `f15-gif16` back over `f15-btop`.
+  that it works. A detached run then drew for 14 hours with no failure logged, and
+  `kill -TERM` stopped it cleanly (mode 5 afterwards).
+- 2026-11-30, timings: 30 s at 1000 ms with `--log-updates` gave 59 updates; the first full
+  repaint 38 frames in 0.378 s; an update 1 frame median, 4 most, 22 ms median, 49 ms
+  most; 9.6 to 11.2 ms per frame, the closing empty frame included.
+- 2026-11-30, fallback: `kill -9` after 10 s of drawing; `status` once a second showed
+  mode 8 up to +8.7 s and mode 5 at +9.8 s. `status` does not reset the keep-alive (only
+  an accepted `B0` frame does), so polling it is safe. No btop process was left.
+- Not tried on the panel: writing `f15-gif16` back over `f15-btop`.
 - Tests: `tests/test_drawing.py` (frames, packing, the bootloader-entry bytes, the session
   against a fake panel in `tests/drawing_fakes.py` that implements `B0` independently of
   the host code), `tests/test_btop.py` (terminal, glyphs, layouts, settings, a stand-in
@@ -386,9 +392,8 @@ On top of section 1:
 - `lcd_recover.py` does not refuse `f14-erase-test` on a panel that does not report 1.4,
   `f15-gif16` on one that does not report 1.6, or `f15-btop` on one that does not run
   `f15-gif16`.
-- On `f15-btop`, three things have not been tried on the panel: the keep-alive fallback,
-  the time per update (so the shortest safe interval), and writing `f15-gif16` back.
-- Real frame time on the panel was never measured.
+- On `f15-btop`, writing `f15-gif16` back has not been tried on the panel. The shortest
+  safe update interval is not known; at 1000 ms the bus is busy about 2 to 5 % of the time.
 - Bootloader behaviour (CRC check, erase range, commands in the middle of a write) is unknown.
 - Whether the GIF flash chip is exactly 32 MB is not known; it does not limit uploads.
 

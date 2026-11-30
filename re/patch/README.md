@@ -255,8 +255,9 @@ of why it was done this way; "Done so far" says how it went.
 Status: built and tested in the emulator, reviewed by an independent agent
 (`../review/btop/REVIEW.md`: it would write the image as built; its findings are fixed),
 and **on the panel since 2026-11-29**, where `aorus-lcd btop` was run and confirmed by eye
-to work. Not tried on the panel yet: the keep-alive fallback, the time per update, and
-writing `f15-gif16` back over it.
+to work. On 2026-11-30 the panel gave the timings (an update 22 ms median, 49 ms most;
+about 10 ms per 256-byte frame) and passed the fallback (the GIF back 9.8 s after a
+`kill -9`). Not tried on the panel yet: writing `f15-gif16` back over it.
 
 ### What it adds to `f15-gif16`
 
