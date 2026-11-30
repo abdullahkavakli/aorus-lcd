@@ -5,10 +5,10 @@ LCD Edge View) of an AORUS GeForce RTX 5090 STEALTH ICE, redrawn about once a se
 It shows the load of every CPU thread, the total CPU load and temperature, the GPU load,
 VRAM and GPU temperature, and a CPU graph above a GPU graph.
 
-![btop's CPU box as aorus-lcd draws it for the 320x170 side screen, enlarged four times](../media/btop_preview/cpu_cropped@4x.png)
+![btop's CPU box live on the side screen of an AORUS RTX 5090 STEALTH ICE, next to the lit AORUS logo](img/btop.jpeg)
 
-*What `aorus-lcd btop` draws, enlarged four times. Made offline by `local/btop_preview.py`
-with the same code that draws on the panel; not a photo of the screen.*
+*`aorus-lcd btop` on the real panel. `local/btop_preview.py` draws the same picture offline,
+with the same code: [media/btop_preview/](../media/btop_preview/).*
 
 The stock firmware cannot draw what the computer sends live. It shows its own stat
 screens, or a picture, text or GIF stored in the panel's flash. Uploading a new picture every second would take seconds each time and wear out the

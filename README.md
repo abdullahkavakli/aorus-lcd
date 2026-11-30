@@ -88,7 +88,7 @@ All commands, the web page and the boot service: [tool reference](docs/aorus-lcd
 
 ## Live btop on the side screen
 
-![btop's CPU box as aorus-lcd draws it for the 320x170 side screen of the AORUS RTX 5090 STEALTH ICE, enlarged four times](media/btop_preview/cpu_cropped@4x.png)
+![btop's CPU box live on the side screen of an AORUS RTX 5090 STEALTH ICE, next to the lit AORUS logo](docs/img/btop.jpeg)
 
 On the STEALTH ICE the side screen can also show [btop](https://github.com/aristocratos/btop)
 live: its CPU box, with the load of every CPU thread, the CPU and GPU load and their
