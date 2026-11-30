@@ -1,0 +1,21 @@
+--- f15-btop (lcd_f15_btop.bin) against f15-gif16
+1. boot: same RAM, screen (697766 LCD writes) and boot mode 11 as f15-gif16; garbage left above the stack is cleared by the first ticks
+2. modes 0, 4, 5, 6, 7, 8, 11 with the overlay on: same screen and RAM as f15-gif16 over 12 ticks each
+3. a 300-frame GIF through the main loop: frames 250-261 in order, then 297, 298, 299, 1, 2
+4. 61 frames of random records (1 to 30 each, up to 255x170 pixels, at the screen's edges): every pixel as expected, LCD left on the whole screen with RAMWR
+5. 19 kinds of malformed frame: each rejected as malformed and counted, nothing drawn
+6. replies: not in mode 9 -> 2, a frame before the last one was drawn -> 1, an empty frame -> 0 even then; the sequence number is echoed and every rejection counted; nothing is queued twice
+7. mode 9: no LCD write in 500 ticks with every overlay widget and effect step on; the effect steps still run (they touch RAM only)
+8. a frame still waiting when E5 leaves mode 9 is dropped, not drawn after a later return
+9. keep-alive 1 s: still mode 9 after 999 silent ticks, the fallback mode at the 1000th; for modes 1, 4, 5, 6, 7, 10 the fallback makes exactly E5's RAM stores; frames every 900 ticks keep mode 9; keep-alive 0 never falls back
+10. 0x77: latches the demo mode on f15-gif16, does nothing on f15-btop
+11. time [I: 1.5 cycles per instruction, 19 per LCD write, 96 MHz]; for comparison: the interrupt for a D6 query 265 instructions, a tick that draws a GIF frame 2262498 instructions
+   1,888 pixels in one record: the interrupt 1879 instructions, about 29 us; the tick that draws it 23638 instructions and 3800 LCD writes, about 1121 us
+   24 one-pixel records: the interrupt 2454 instructions, about 38 us; the tick that draws it 3653 instructions and 325 LCD writes, about 121 us
+12. stack below the main loop: receiving a frame 144 bytes, a tick that draws one 56, both at once at most 200; a GIF tick 148; the stack has 4096
+13. mode 9 saved by AA, then a restart: boot mode 11 first; the first E3 selects mode 9, which stays quiet; E5 06 brings the GIF back
+ALL CHECKS PASSED
+
+real	0m57.721s
+user	0m57.532s
+sys	0m0.185s

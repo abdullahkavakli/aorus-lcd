@@ -1,0 +1,8 @@
+build equals out/lcd_f15_btop.bin: True
+58328 bytes, 633 bytes changed; new code 628 bytes
+  0x08048 0221 -> b021  D6 reply byte 3: 02 becomes B0, so the host can tell this image apart
+  0x081b2 7728 -> b028  the opcode test of the 0x77 demo latch tests for B0
+  0x08296 f8480570f848 -> f9f7cffe15e0  the 0x77 handler calls receive_frame, then goes on to the E1 test
+  0x0cd92 f0b1 -> 1ee0  the demo branch of the main loop is never taken
+  0x0cee2 fff745fa -> f5f7a7f8  the watchdog feed before the mode dispatch calls host_drawing_tick
+  sha256 f15-btop: 90ddac4c9dae5d0a0f8ce09188d589d8fe6f12b36d73a169f2c6a530dd65678d; header b8b70c1ab0e30000 crc16 0xb7b8

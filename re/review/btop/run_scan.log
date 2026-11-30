@@ -1,0 +1,23 @@
+1. LCD access
+   lcd_f15_gif16.bin: I2C interrupt (0x7c80): 2246 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: command parser (0x7db8): 2050 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: timer interrupt (0x181c): 126 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: effect step 0x33 (0xa204): 67 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: effect step 0x34 (0xc484): 67 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: effect step 0x35 (0xaddc): 67 instructions reachable, none builds the LCD address
+   lcd_f15_gif16.bin: effect step 0x33 = 6 or 10 (0x1eb8): 126 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: I2C interrupt (0x7c80): 2349 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: command parser (0x7db8): 2153 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: timer interrupt (0x181c): 126 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: effect step 0x33 (0xa204): 67 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: effect step 0x34 (0xc484): 67 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: effect step 0x35 (0xaddc): 67 instructions reachable, none builds the LCD address
+   lcd_f15_btop.bin: effect step 0x33 = 6 or 10 (0x1eb8): 126 instructions reachable, none builds the LCD address
+2. The demo routine
+   lcd_f15_gif16.bin: the demo routine spans 0x2034..0x2377 (836 bytes); references from outside: bl at 0xcdcc; pointer words: none
+   0x2874 only looks like a branch: it is the literal 0x0000e508, loaded by the ldr at 0x283e
+   0x2a64 only looks like a branch: it is the literal 0x0000e454, loaded by the ldr at 0x2a1e
+3. The demo latch
+   lcd_f15_gif16.bin: 0x2000001d loaded at 0x18a0, used at 0x18a4: ldrb r0, [r0]
+   lcd_f15_gif16.bin: 0x2000001d loaded at 0x8296, used at 0x8298: strb r5, [r0]
+ALL SCANS AS EXPECTED

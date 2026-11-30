@@ -1,0 +1,4 @@
+1. stale valid frame in the slot, PENDING=1: first hook call in raw mode [9]; marker drawn after the restart: True
+2. stale KEEPALIVE=1, SILENT=5000: first hook call in raw mode [9]; raw mode after 3 ticks: 6 (6 = fell back at once)
+3. stale malformed slot (width 0), PENDING=1, real image: survives, raw mode 9
+4. without the slot re-check: the main loop does not come back (UcError: Invalid memory read (UC_ERR_READ_UNMAPPED))

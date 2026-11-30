@@ -1,0 +1,29 @@
+--- F1.4 and lcd_f14_gif16.bin
+1. 407 scenarios of 3000 ticks, 0 to 255 frames, with random restarts, bank changes, latch changes and invalid frames: original and patched behave identically
+2. patched: frames 1..count-1, then back to 1, loop flag once per loop, for 2, 3, 239, 255, 256, 257, 300, 2190, 65535 frames
+   original with 2190 frames: never gets past frame 255 and never reports a finished loop
+   a restart at frame 0 works; the private counter's power-on content is never used
+3. the firmware's validate and frame-table loader read the right flash address for frames 1, 255, 256, 300, 2189, 40000
+4. after the firmware's start-up code the shared frame byte is 1, and nothing above 0x20003b0f was written (the private counter is at 0x20003c10)
+5. a restart request written while a frame is being drawn restarts the GIF at frame 1 on the next tick
+--- F1.5 and lcd_f15_gif16.bin
+1. 407 scenarios of 3000 ticks, 0 to 255 frames, with random restarts, bank changes, latch changes and invalid frames: original and patched behave identically
+2. patched: frames 1..count-1, then back to 1, loop flag once per loop, for 2, 3, 239, 255, 256, 257, 300, 2190, 65535 frames
+   original with 2190 frames: never gets past frame 255 and never reports a finished loop
+   a restart at frame 0 works; the private counter's power-on content is never used
+3. the firmware's validate and frame-table loader read the right flash address for frames 1, 255, 256, 300, 2189, 40000
+4. after the firmware's start-up code the shared frame byte is 1, and nothing above 0x20003b0f was written (the private counter is at 0x20003c10)
+5. a restart request written while a frame is being drawn restarts the GIF at frame 1 on the next tick
+--- F1.5 and lcd_f15_btop.bin
+1. 407 scenarios of 3000 ticks, 0 to 255 frames, with random restarts, bank changes, latch changes and invalid frames: original and patched behave identically
+2. patched: frames 1..count-1, then back to 1, loop flag once per loop, for 2, 3, 239, 255, 256, 257, 300, 2190, 65535 frames
+   original with 2190 frames: never gets past frame 255 and never reports a finished loop
+   a restart at frame 0 works; the private counter's power-on content is never used
+3. the firmware's validate and frame-table loader read the right flash address for frames 1, 255, 256, 300, 2189, 40000
+4. after the firmware's start-up code the shared frame byte is 1, and nothing above 0x20003b0f was written (the private counter is at 0x20003c10)
+5. a restart request written while a frame is being drawn restarts the GIF at frame 1 on the next tick
+ALL CHECKS PASSED
+
+real	4m44.881s
+user	4m44.139s
+sys	0m0.702s
