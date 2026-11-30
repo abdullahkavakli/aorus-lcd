@@ -50,8 +50,9 @@ def cmd_status(args):
         if where == "app":
             s = Panel(t).status()
             names = {0: "stats 1", 1: "stats 2", 2: "stats 3", 3: "image", 4: "text", 5: "gif",
-                     6: "chibi clock", 7: "carousel"}
-            print(f"LCD:       firmware {s['firmware']}, {'on' if s['on'] else 'off'}, "
+                     6: "chibi clock", 7: "carousel", 8: "drawing from the computer"}
+            drawing = " with the drawing command (f15-btop)" if s["drawing"] else ""
+            print(f"LCD:       firmware {s['firmware']}{drawing}, {'on' if s['on'] else 'off'}, "
                   f"mode {s['mode']} ({names.get(s['mode'], '?')})")
             print(f"Overlay:   {', '.join(s['widgets']) or 'off'}"
                   + (f" (rotating every {s['interval']}s)" if s['widgets'] else ""))

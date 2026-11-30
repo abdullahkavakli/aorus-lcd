@@ -12,7 +12,8 @@ dist/
 !/tools/rea-env.sh
 
 # Gigabyte's firmware is not part of this repository and must not be added to it:
-# its updaters, the images taken out of them, and the images built from those.
+# its updaters, the images taken out of them, and the images built from those
+# (f14-gif16, f15-gif16, f15-btop and the erase test image in re/patch/out/).
 # firmware/README.md says how to get them.
 /firmware/*
 !/firmware/README.md

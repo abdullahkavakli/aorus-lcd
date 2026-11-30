@@ -38,6 +38,8 @@ OP_GET_TEMPLATE2 = 0xED   # read 4
 # Display modes (E5 / DE)
 MODE_FAITH1, MODE_FAITH2, MODE_FAITH3 = 0, 1, 2
 MODE_IMAGE, MODE_TEXT, MODE_GIF, MODE_CHIBI = 3, 4, 5, 6
+MODE_CAROUSEL = 7         # raw mode 10, as GCC sends it
+MODE_HOST_DRAWING = 8     # raw mode 9: no handler, so nothing but B0 frames draws (re/patch/btop.s)
 
 # Upload framebuffer targets (F1 header)
 FB_IMAGE = 0x01300000
@@ -311,11 +313,17 @@ def open_lcd(on):
     return cmd_frame(OP_OPEN_LCD, bytes([1 if on else 2]))
 
 
+def raw_mode(mode):
+    """The firmware's own number for a mode (E5 byte 5, DE reply byte 1)."""
+    return (9 if mode == MODE_CAROUSEL else mode) + 1
+
+
 def set_mode(mode):
-    """Modes 0..6; 7 (built-in carousel) is sent as internal 9 like GCC."""
-    if not 0 <= mode <= 7:
-        raise ValueError("mode must be 0..7")
-    return cmd_frame(OP_SET_MODE, bytes([(9 if mode == 7 else mode) + 1]))
+    """Modes 0..6; 7 (built-in carousel) is sent as raw mode 10, like GCC; 8 is raw mode 9,
+    the host-drawing mode of the patched firmware (on other firmware nothing draws in it)."""
+    if not 0 <= mode <= MODE_HOST_DRAWING:
+        raise ValueError(f"mode must be 0..{MODE_HOST_DRAWING}")
+    return cmd_frame(OP_SET_MODE, bytes([raw_mode(mode)]))
 
 
 def set_loop(modes, interval=0):
@@ -383,7 +391,7 @@ def query(opcode, tail=b""):
 def parse_mode(reply):
     """DE reply -> (mode, on)."""
     mode = reply[1] - 1
-    return (7 if mode == 9 else mode), reply[2] == 1
+    return (MODE_CAROUSEL if mode == 9 else mode), reply[2] == 1
 
 
 def parse_display(reply):
@@ -394,3 +402,65 @@ def parse_display(reply):
 def parse_firmware(reply):
     """D6 reply -> 'major.minor'."""
     return f"{reply[1] >> 4}.{reply[1] & 0xF}"
+
+
+# ---- drawing from the computer (patched firmware f15-btop, re/patch/btop.s) -------------
+
+OP_DRAW = 0xB0
+DRAWING_FIRMWARE_MARK = 0xB0      # D6 reply byte 3 of the firmware that has OP_DRAW (stock: 02)
+DRAW_ACCEPTED, DRAW_BUSY, DRAW_NOT_DRAWING, DRAW_MALFORMED = 0, 1, 2, 3
+DRAW_RECORD_AREA = 245            # frame bytes 9-253; bytes 254-255 hold the checksum
+DRAW_RECORD_HEADER = 9            # x u16, y u8, width u8, height u8, ink u16, paper u16
+DRAW_MAX_WIDTH = 255
+DRAW_MAX_RECORDS = 255
+
+
+@dataclass(frozen=True)
+class DrawReply:
+    """The firmware's answer to a B0 frame."""
+    status: int                   # DRAW_ACCEPTED, DRAW_BUSY, DRAW_NOT_DRAWING or DRAW_MALFORMED
+    sequence: int                 # the frame's sequence number
+    rejected: int                 # frames rejected since the panel started, mod 256
+
+
+def rgb565(colour):
+    """(r, g, b) -> the 16-bit RGB565 value, as GIF pixels hold it."""
+    r, g, b = colour
+    return ((r & 0xF8) << 8) | ((g & 0xFC) << 3) | (b >> 3)
+
+
+def bitmap_record(x, y, width, height, ink, paper, bitmap):
+    """One B0 record: a width x height rectangle at (x, y) whose pixels are `bitmap`, one bit
+    each, row after row, the first pixel in the top bit; 1 = ink, 0 = paper (RGB565)."""
+    if not (0 < width <= DRAW_MAX_WIDTH and 0 < height <= H and x + width <= W and y + height <= H):
+        raise ValueError(f"a {width}x{height} record at ({x}, {y}) is not inside the {W}x{H} screen")
+    if len(bitmap) != (width * height + 7) // 8:
+        raise ValueError(f"a {width}x{height} record needs {(width * height + 7) // 8} bitmap bytes")
+    return (x.to_bytes(2, "little") + bytes([y, width, height]) + ink.to_bytes(2, "little")
+            + paper.to_bytes(2, "little") + bytes(bitmap))
+
+
+def draw_frame(sequence, records, fallback_mode, keepalive_seconds):
+    """B0: draw `records`. If no B0 frame arrives for `keepalive_seconds` (0: never), the
+    panel selects `fallback_mode` (0-7) by itself."""
+    if fallback_mode not in range(MODE_HOST_DRAWING):
+        raise ValueError(f"the fallback mode must be 0..{MODE_HOST_DRAWING - 1}")
+    area = b"".join(records)
+    if len(area) > DRAW_RECORD_AREA or len(records) > DRAW_MAX_RECORDS:
+        raise ValueError(f"{len(records)} records of {len(area)} bytes do not fit in one frame")
+    body = (bytes([OP_DRAW]) + MAGIC + bytes([sequence & 0xFF, raw_mode(fallback_mode),
+                                              min(255, keepalive_seconds), len(records)])
+            + area + bytes(DRAW_RECORD_AREA - len(area)))
+    return body + (sum(body) & 0xFFFF).to_bytes(2, "little")
+
+
+def parse_draw_reply(reply):
+    """The 4-byte reply to a B0 frame, or None if it is not one."""
+    if len(reply) != 4 or reply[0] != OP_DRAW:
+        return None
+    return DrawReply(status=reply[1], sequence=reply[2], rejected=reply[3])
+
+
+def supports_drawing(firmware_reply):
+    """Whether a D6 reply comes from firmware with the B0 command."""
+    return firmware_reply[0] == OP_GET_FW and firmware_reply[3] == DRAWING_FIRMWARE_MARK

@@ -18,9 +18,13 @@ Images, each accepted only by its SHA-256:
                         official image they are made from.
   f14-erase-test        official F1.4 changed to report 1.6, to show whether
                         the bootloader's erase works (../re/patch/build_erase_test.py).
+  f15-btop              f15-gif16 with the command that draws from the computer
+                        (aorus-lcd btop; ../re/patch/build_btop.py).
+                        It reports 1.5; its D6 reply ends in B0 instead of 02.
 
 After a write the script compares the version the panel reports with the one
-the image should report, and exits with an error if they differ.
+the image should report, and whether the panel has the drawing command with
+whether the image has it, and exits with an error if either differs.
 
 The command sequence is that of Gigabyte's updater, as reproduced by aorus-lcd
 (c-drew) and aorus-lcd-extras (jfrmorales). Bus speed is 100 kHz, as in the
@@ -60,6 +64,7 @@ class Image(NamedTuple):
     version: str        # what the panel reports when this image runs
     path: Path
     sha256: str
+    drawing: bool = False   # has the B0 drawing command: the D6 reply ends in B0, not 02
 
 
 IMAGES = {
@@ -73,6 +78,8 @@ IMAGES = {
                        "9434b0cb92c3d1377332f661c6b8765f37af809a73fedd329cb70d87d74874e3"),
     "f14-erase-test": Image("F1.4 erase test", "1.6", ROOT / "re/patch/out/lcd_f14_erase_test.bin",
                             "5186c6687bc6cb3c2006b3e935f15fe1b50490208d1ed97de816725fd3eaeabd"),
+    "f15-btop": Image("F1.5 + long-GIF patch + drawing command", "1.5", ROOT / "re/patch/out/lcd_f15_btop.bin",
+                      "90ddac4c9dae5d0a0f8ce09188d589d8fe6f12b36d73a169f2c6a530dd65678d", drawing=True),
 }
 
 AFTER_A_STOPPED_WRITE = (
@@ -315,12 +322,13 @@ def cmd_flash(args):
         say(f"after: {status}")
         if not isinstance(status, dict):
             stop("the firmware runs, but its version could not be read; run `check` before anything else")
-        reported = status["firmware"]
-        if reported != image.version:
-            stop(f"the panel reports version {reported}, but {image.label} reports {image.version}: the write "
+        reported = f"version {status['firmware']}" + (" with the drawing command" if status["drawing"] else "")
+        expected = f"version {image.version}" + (" with the drawing command" if image.drawing else "")
+        if reported != expected:
+            stop(f"the panel reports {reported}, but {image.label} reports {expected}: the write "
                  "did not take. Send the panel nothing more (no mode, no upload) and read "
                  "re/patch/README.md, \"Flashing it\"")
-        say(f"the panel reports version {reported}, as {image.label} should")
+        say(f"the panel reports {reported}, as {image.label} should")
 
 
 def main():

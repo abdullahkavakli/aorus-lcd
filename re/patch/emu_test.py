@@ -3,7 +3,8 @@
 
   python3 -I emu_test.py
 
-Five checks, run for each base image (F1.4 and F1.5):
+Five checks, run for each image with the patched GIF handler: f14-gif16, f15-gif16 and
+f15-btop (build_btop.py; its other changes are tested by emu_test_btop.py):
 
 1. Same behaviour for short GIFs. For GIFs of up to 255 frames the patched
    handler must make the same calls with the same arguments and leave the same
@@ -38,6 +39,7 @@ sys.path.insert(0, str(HERE))
 from unicorn import Uc, UC_ARCH_ARM, UC_HOOK_CODE, UC_MODE_MCLASS, UC_MODE_THUMB      # noqa: E402
 from unicorn import arm_const as reg                                                  # noqa: E402
 
+import build_btop                                                                     # noqa: E402
 import build_patch                                                                    # noqa: E402
 
 # ---- firmware addresses (the same in F1.4 and F1.5) ------------------------------------
@@ -375,19 +377,28 @@ def check_restart_request_during_a_call(patched):
           "on the next tick")
 
 
-def images_under_test(name):
-    """The official image and the patched image file that would be flashed."""
-    original, rebuilt = build_patch.build(name)
-    file = build_patch.BASES[name].patched
-    patched = file.read_bytes()
-    assert patched == rebuilt, f"{file} is stale: run build_patch.py"
-    return original, patched
+def images_under_test():
+    """(label, official image, image file that would be flashed) for every image that
+    carries the patched GIF handler: f14-gif16, f15-gif16 and f15-btop (build_btop.py),
+    which changes nothing the checks below run."""
+    for name, base in build_patch.BASES.items():
+        original, rebuilt = build_patch.build(name)
+        yield f"{base.label} and {base.patched.name}", original, read_current(base.patched, rebuilt)
+    official_f15, _ = build_patch.build("f15")
+    _, btop = build_btop.build()
+    yield f"F1.5 and {build_btop.OUTPUT.name}", official_f15, read_current(build_btop.OUTPUT, btop)
+
+
+def read_current(file, rebuilt):
+    """The image file, which must be what its build script makes now."""
+    image = file.read_bytes()
+    assert image == rebuilt, f"{file} is stale: run its build script"
+    return image
 
 
 def main():
-    for name, base in build_patch.BASES.items():
-        print(f"--- {base.label} and {base.patched.name}")
-        original, patched = images_under_test(name)
+    for label, original, patched in images_under_test():
+        print(f"--- {label}")
         check_same_behaviour_up_to_255_frames(original, patched)
         check_long_gifs(original, patched)
         check_callees_handle_16_bit_frames(patched)

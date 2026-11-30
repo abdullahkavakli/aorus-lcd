@@ -35,11 +35,12 @@ class FakePanel:
     replies_to_start   whether the bootloader still answers the status request
                        that follows the start command
     ping_error         raise this on every ping, as a bus that times out would
+    drawing            whether the firmware reports the drawing command (f15-btop)
     """
 
     def __init__(self, state="app", version="1.4", fail_write=None, error=None, never_ready_after=None,
-                 starts=True, replies_to_start=True, ping_error=None):
-        self.state, self.version, self.ping_error = state, version, ping_error
+                 starts=True, replies_to_start=True, ping_error=None, drawing=False):
+        self.state, self.version, self.ping_error, self.drawing = state, version, ping_error, drawing
         self.fail_write, self.error, self.never_ready_after = fail_write, error, never_ready_after
         self.starts, self.replies_to_start = starts, replies_to_start
         self.app_writes = []            # frames written to the firmware
@@ -115,7 +116,8 @@ def tool(tmp_path, monkeypatch):
     monkeypatch.setattr(module, "APP_START_TIMEOUT", 0.3)
     monkeypatch.setattr(module, "find_gpu", lambda: Gpu("0000:01:00.0", 0, *module.CARD, "fake card"))
     monkeypatch.setattr(module, "BusLock", FakeLock)
-    monkeypatch.setattr(module, "panel_status", lambda panel, lock: {"firmware": panel.version})
+    monkeypatch.setattr(module, "panel_status", lambda panel, lock: {"firmware": panel.version,
+                                                                      "drawing": panel.drawing})
     monkeypatch.setattr(time, "sleep", lambda seconds: None)     # the tool's own pauses
     return module
 
@@ -184,7 +186,7 @@ def test_a_panel_that_reports_another_version_than_the_image_is_an_error(tool):
     panel = FakePanel(version="1.4")           # as when the erase did nothing
     code, log = run(tool, "flash", panel, image="f15-gif16", yes=True)
     assert code == 1
-    assert "the panel reports version 1.4, but F1.5 + long-GIF patch reports 1.5: the write did not take" in log
+    assert "the panel reports version 1.4, but F1.5 + long-GIF patch reports version 1.5: the write did not take" in log
 
 
 @needs_firmware_images
@@ -209,6 +211,44 @@ def test_an_unreadable_version_after_a_write_is_reported_as_such(tool):
     tool.panel_status = lambda panel, lock: "no status (NACK)"
     code, log = run(tool, "flash", FakePanel(), image="f14", yes=True)
     assert code == 1 and "its version could not be read" in log and "did not take" not in log
+
+
+@needs_firmware_images
+def test_flash_f15_btop_checks_the_drawing_command_too(tool):
+    panel = FakePanel(version="1.5", drawing=True)
+    code, log = run(tool, "flash", panel, image="f15-btop", yes=True)
+    assert code == 0 and panel.received == plan_writes(tool, "f15-btop")
+    assert "the panel reports version 1.5 with the drawing command, as F1.5 + long-GIF patch + drawing " \
+           "command should" in log
+
+
+@needs_firmware_images
+@pytest.mark.parametrize("image, panel_has_it", [("f15-btop", False), ("f15-gif16", True)])
+def test_a_panel_whose_drawing_command_does_not_match_the_image_is_an_error(tool, image, panel_has_it):
+    """The same version either way: only the D6 mark shows whether the write took."""
+    code, log = run(tool, "flash", FakePanel(version="1.5", drawing=panel_has_it), image=image, yes=True)
+    assert code == 1 and "the write did not take" in log
+
+
+@needs_firmware_images
+def test_f15_btop_changes_only_what_the_bootloader_erases_and_needs_the_erase_to_show(tool):
+    gif16, _ = tool.read_image("f15-gif16")
+    btop, problem = tool.read_image("f15-btop")
+    assert problem is None and len(btop) == len(gif16)
+    changed = [firmware.APP_BASE + i for i in range(len(gif16)) if gif16[i] != btop[i]]
+    assert firmware.APP_BASE <= changed[0] and changed[-1] <= firmware.ERASE_END
+    mark = 0x8048 - firmware.APP_BASE                         # D6 reply byte 3: movs r1, #mark
+    assert (gif16[mark], btop[mark]) == (0x02, 0xB0)
+    assert gif16[mark] & btop[mark] != btop[mark]             # without an erase the mark cannot appear
+
+
+def test_the_btop_hash_matches_the_one_its_builder_pins(tool):
+    spec = importlib.util.spec_from_file_location("build_btop", ROOT / "re/patch/build_btop.py")
+    build_btop = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(build_btop)
+    image = tool.IMAGES["f15-btop"]
+    assert (image.sha256, image.path, image.version, image.drawing) == (build_btop.OUTPUT_SHA256,
+                                                                       build_btop.OUTPUT, "1.5", True)
 
 
 def test_the_hashes_match_the_ones_the_patch_builder_pins(tool):

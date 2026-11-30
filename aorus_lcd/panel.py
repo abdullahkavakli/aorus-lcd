@@ -118,10 +118,11 @@ class Panel:
                 self.sleep(interval)
 
     def status(self):
-        fw = P.parse_firmware(self.query(P.OP_GET_FW))
+        firmware = self.query(P.OP_GET_FW)
         mode, on = P.parse_mode(self.query(P.OP_GET_MODE))
         widgets, interval = P.parse_display(self.query(P.OP_GET_DISPLAY))
-        return {"firmware": fw, "mode": mode, "on": on, "widgets": widgets, "interval": interval}
+        return {"firmware": P.parse_firmware(firmware), "mode": mode, "on": on, "widgets": widgets,
+                "interval": interval, "drawing": P.supports_drawing(firmware)}
 
     # -- display state ------------------------------------------------------------
     def power(self, on):
