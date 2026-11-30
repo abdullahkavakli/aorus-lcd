@@ -25,6 +25,7 @@ dist/
 /media/*
 !/media/README.md
 !/media/numbered_300.gif
+!/media/btop_preview/
 
 # What the analysis scripts under re/ write: listings and dumps of Gigabyte's firmware.
 /re/f14/evidence/
@@ -34,3 +35,6 @@ dist/
 /re/f15/rwdata_init.bin
 /re/f15/listing_f15_functions.txt
 *.lst
+
+# The log and pid file of a detached `aorus-lcd btop` run (docs/btop-on-the-side-screen.md).
+/local/btop-run/

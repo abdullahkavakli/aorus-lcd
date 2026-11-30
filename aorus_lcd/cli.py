@@ -1,11 +1,13 @@
 """aorus-lcd: command line for the Gigabyte AORUS "LCD Edge View" side screen."""
 import argparse
 import logging
+import signal
 import sys
 import time
 from dataclasses import replace
 
 from . import __version__
+from . import btop as B
 from . import config as C
 from . import content, daemon, firmware
 from . import protocol as P
@@ -143,6 +145,23 @@ def cmd_stats(args):
                 time.sleep(args.interval)
         except KeyboardInterrupt:
             print()
+
+
+def cmd_btop(args):
+    if args.interval < B.MIN_INTERVAL_MS:
+        raise ValueError(f"the interval must be at least {B.MIN_INTERVAL_MS} ms (btop's own minimum)")
+    settings = B.parse_settings(args.set)
+    stop = []                       # Ctrl+C and SIGTERM end the run after the update in progress
+    for number in (signal.SIGINT, signal.SIGTERM):
+        signal.signal(number, lambda *_: stop.append(True))
+
+    def log(line):
+        print(f"{time.strftime('%Y-%m-%d %H:%M:%S')} aorus-lcd btop: {line}", file=sys.stderr, flush=True)
+
+    with B.only_one_running(), B.pid_file(args.pid_file), _panel(args) as p:
+        B.show_on_panel(p, B.LAYOUTS[args.layout], args.interval, settings, log=log,
+                        stop_requested=lambda: bool(stop), log_updates=args.log_updates)
+        log("stopped; the earlier mode is back")
 
 
 def cmd_apply(args):
@@ -320,6 +339,17 @@ def build_parser():
     p = sub.add_parser("stats", help="feed live GPU stats to the overlay (foreground)")
     p.add_argument("--interval", type=float, default=1.0)
     p.set_defaults(func=cmd_stats)
+
+    p = sub.add_parser("btop", help="live btop (CPU box) on the panel; needs the f15-btop firmware")
+    p.add_argument("--interval", type=int, default=B.DEFAULT_INTERVAL_MS, metavar="MS",
+                   help=f"btop's update interval (default {B.DEFAULT_INTERVAL_MS})")
+    p.add_argument("--layout", choices=sorted(B.LAYOUTS), default="cropped",
+                   help="cropped: the CPU box without its outer frame (default); whole: the whole terminal")
+    p.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                   help="one more btop.conf setting, for example --set color_theme='\"TTY\"'")
+    p.add_argument("--log-updates", action="store_true", help="log every update with its frames and time")
+    p.add_argument("--pid-file", metavar="PATH", help="write the process id here while running")
+    p.set_defaults(func=cmd_btop)
 
     p = sub.add_parser("apply", help="apply a config file once (content + overlay)")
     p.add_argument("--config", default=C.DEFAULT_PATH)
