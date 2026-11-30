@@ -7,6 +7,16 @@ Only `numbered_300.gif` is in the repository: 300 frames that show their own num
 `local/numbered_gif.py`. It is the test that shows on the panel whether frames above 255
 play. Videos, and the frames and GIFs made from them, are kept out by `.gitignore`.
 
+`btop_preview/` holds pictures of live btop as `aorus-lcd btop` draws it
+([docs/btop-on-the-side-screen.md](../docs/btop-on-the-side-screen.md)): `cpu_cropped.png`
+for the default layout and `cpu.png` for `--layout whole`, each also enlarged four times
+(`@4x`). `local/btop_preview.py` makes them without the panel, for example:
+
+```
+cd local
+python3 -I btop_preview.py ../media/btop_preview/cpu_cropped.png --zoom 4 --demo-load
+```
+
 ## The numbered test GIF
 
 ```

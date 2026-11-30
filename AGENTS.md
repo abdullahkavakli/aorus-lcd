@@ -18,6 +18,8 @@ powered off at the supply, or leave firmware on it that Linux cannot repair.
   this; keep it that way. Never read from 0x75 (the RGB controller) either.
 - **During a firmware write or an upload, send the panel nothing else.** Any command frame
   ends an upload. A ping during a write is untested.
+- **While `aorus-lcd btop` runs, nothing else may select a mode, upload or save settings**
+  (section 8).
 - **On the STEALTH ICE never use `aorus-lcd firmware boot` or `aorus-lcd firmware flash`.**
   They belong to the original project and the MASTER card. Here only `local/lcd_recover.py`
   writes firmware.
@@ -32,14 +34,14 @@ powered off at the supply, or leave firmware on it that Linux cannot repair.
 
 | Path | What it is |
 |---|---|
-| `aorus_lcd/` | The tool: CLI, service, web UI, upload and flashing code |
+| `aorus_lcd/` | The tool: CLI, service, web UI, upload and flashing code, live btop |
 | `tests/` | pytest suite against fake panels; no hardware |
-| `local/` | Scripts for the STEALTH ICE, and the logs of every run on the real panel |
+| `local/` | Scripts for the STEALTH ICE (`btop_preview.py` draws btop into a PNG), and the logs of the runs on the real panel |
 | `re/f14/`, `re/f15/` | Static analysis of LCD firmware F1.4 and F1.5 (`REPORT.md` in each) |
-| `re/patch/` | The patch for GIFs of more than 256 frames, its builders and emulator test |
-| `re/review/` | Independent review reports and their check scripts |
+| `re/patch/` | The patch for GIFs of more than 256 frames, the drawing command for btop (`f15-btop`), their builders and emulator tests |
+| `re/review/` | Independent review reports and their check scripts; `btop/` is the review of `f15-btop` |
 | `docs/` | Tool reference, step-by-step guide, Bad Apple!! case study; `docs/img/` holds the frame-rate comparison GIF (`local/fps_compare_gif.py`) |
-| `firmware/`, `media/` | Empty but for instructions; the reader supplies Gigabyte's files and videos |
+| `firmware/`, `media/` | Instructions; the reader supplies Gigabyte's files and videos. `media/` also holds the numbered test GIF and the btop previews (`btop_preview/`) |
 | `extras/aorus_lcd_fw_update/` | Bootloader-entry module from jfrmorales/aorus-lcd-extras (MIT) |
 | `tools/` | Local installs, not in git; `tools/README.md` lists them |
 
@@ -59,6 +61,8 @@ Code layout inside `aorus_lcd/`:
   and `TwoPassUpload`.
 - `render.py`, `content.py`: Pillow rendering to little-endian RGB565, 320x170. A still is
   a GIF of two identical frames (a one-frame GIF leaves a garbled "Loading" screen).
+- `btop.py`, `terminal.py`, `cells.py`, `drawing.py`: live btop on the panel (section 8):
+  btop in a pseudo-terminal, a small terminal emulator, 5x8 glyphs, and the `B0` frames.
 - `controller.py`, `daemon.py`, `web.py`, `static/index.html`: the service and the web UI
   on 127.0.0.1:5090. `sensors.py`: NVML. `lighting.py`: RGB. `firmware.py`: bootloader
   protocol and CRC-16.
@@ -67,10 +71,14 @@ Code layout inside `aorus_lcd/`:
 
 ```
 pip install --target tools pytest keystone-engine unicorn capstone dnfile
-PYTHONPATH=tools python3 -m pytest -q tests        # 101 passed, 18 skipped without firmware images
-                                                   # 118 passed, 1 skipped with them
-cd re/patch && python3 -I emu_test.py              # needs the images; ends with ALL CHECKS PASSED
+PYTHONPATH=tools python3 -m pytest -q tests        # 144 passed, 25 skipped without firmware images
+                                                   # 168 passed, 1 skipped with them
+cd re/patch && python3 -I emu_test.py && python3 -I emu_test_btop.py
+                                                   # need the images; each ends with ALL CHECKS PASSED
 ```
+
+The btop tests need the X11 font `5x8-ISO8859-1` (Ubuntu: `xfonts-base`). One end-to-end
+test also needs btop itself and is skipped without it.
 
 `firmware/README.md` says how to get the images. Run Python that reads Gigabyte's files
 with `-I`. The scripts in `local/` and `re/patch/` find their files relative to
@@ -85,9 +93,12 @@ themselves; many record scripts in `re/` assume the checkout is at `/home/user/a
 - **Storage.** Two SPI flash chips. Chip 2 holds two GIF banks, at 0x0 and 0x1000000; each
   upload goes to the bank that is not on screen. The tool refuses a GIF that, with its
   erased sectors, does not fit in 16 MB.
-- **Modes.** 0-2 Gigabyte stat screens, 3 image, 4 text, 5 GIF, 6 clock, 7 carousel. After
-  a restart the panel reports its saved mode during the boot animation, then sits in a boot
-  mode (`status` shows `mode 10 (?)`) until a mode is selected.
+- **Modes.** 0-2 Gigabyte stat screens, 3 image, 4 text, 5 GIF, 6 clock, 7 carousel. The
+  firmware's own (raw) number is the tool's plus one, but 10 for the carousel; E5 sends it.
+  Raw mode 9 has no handler, so nothing draws in it; on `f15-btop` it is the drawing mode
+  (tool mode 8, section 8). After a restart the panel reports its saved mode during the
+  boot animation, then sits in a boot mode (`status` shows `mode 10 (?)`) until a mode is
+  selected.
 - **Replies used by the upload checks** (verified in the firmware and on the panel):
   - `D7` (flash job) sets only its first two bytes, `[D7, job]`; the last two are left over
     from the previous reply. Job 1 = erasing, 0 = idle.
@@ -183,12 +194,13 @@ use it as before. Built on both official images:
 | F1.4 + patch | `f14-gif16` | 1.4 | `105d8d13` |
 | F1.5 + patch | `f15-gif16` | 1.5 | `9434b0cb` |
 | erase test | `f14-erase-test` | 1.6 | `5186c668` |
+| F1.5 + patch + drawing command | `f15-btop` | 1.5, D6 byte 3 `B0` | `90ddac4c` |
 
 The F1.5 base is used because F1.5 waits up to 2 s for a flash erase (on F1.4 an erase
 slower than 300 ms makes `main` return, after which the chip almost certainly resets, and
 the whole song needs 1,280 erases), and because the version then reads 1.5, which shows the
 write took. Details, evidence and limits:
-`re/patch/README.md`.
+`re/patch/README.md`. `f15-btop` is `f15-gif16` with the drawing command of section 8.
 
 ## 7. Writing firmware (`local/lcd_recover.py`)
 
@@ -196,14 +208,16 @@ write took. Details, evidence and limits:
   reboot into its bootloader (`01 81 FE 7E ...`), then erase `0x8203` over 0x1000-0xEFFF,
   CRC header `0x8104`, program `0x8204` from 0x1000 in 8-byte blocks with CRC-16, start
   `0x8102`. 7,297 bus writes, about 25-30 s at 100 kHz.
-- The script accepts only the five images above, by SHA-256, and only on card `1458:41b5`.
-  After a write it compares the reported version with the image's and fails on a mismatch.
+- The script accepts only the six images above, by SHA-256, and only on card `1458:41b5`.
+  After a write it compares the reported version, and whether the D6 reply carries the
+  drawing mark, with the image's, and fails on a mismatch.
 - **The erase is first needed by the patched image.** Programming only turns 1 bits into 0;
   F1.4 over itself needs none to go the other way, so it proves nothing about the erase.
   `f14-erase-test` is F1.4 with four bytes changed (0 to 1 only, same CRC) so that it
-  reports 1.6: reporting 1.6 proves the erase works; 1.4 means it does not.
+  reports 1.6: reporting 1.6 proves the erase works; 1.4 means it does not. The drawing
+  mark of `f15-btop` (`02` to `B0`) can likewise appear only after an erase.
 - **0xF000-0xF3D7 is programmed but never erased**, by this tool and by Gigabyte's. All
-  five images hold the same bytes there, so a write is harmless only on a panel that
+  six images hold the same bytes there, so a write is harmless only on a panel that
   already holds them: one that started from Gigabyte's own F1.4.
 - Known bootloader replies to a status request: `01 5a fe a5` (ready), `00 00 00 00` (busy).
 - Run writes detached (`setsid -w nohup ... > file`); abort only with `kill -INT`. A write
@@ -214,7 +228,154 @@ write took. Details, evidence and limits:
 
 The full procedure for people is `docs/long-gifs-on-stealth-ice.md`.
 
-## 8. Known problems and open questions
+## 8. Drawing from the computer: `f15-btop` and `aorus-lcd btop`
+
+Live btop (its CPU box) on the side screen. For people: `docs/btop-on-the-side-screen.md`.
+The firmware change, its addresses and its evidence: `re/patch/README.md`, section
+"f15-btop: drawing from the computer".
+
+### The firmware side
+
+`f15-btop` is `f15-gif16` plus one command, `B0`, which the stock firmware ignores. One
+256-byte frame:
+
+| Bytes | Field |
+|---|---|
+| 0 | `B0` |
+| 1-4 | `CB 55 AC 38`, as every command; checked |
+| 5 | sequence number, echoed in the reply |
+| 6 | fallback mode: the raw mode to select when the frames stop (1-7 or 10) |
+| 7 | keep-alive in seconds; 0 = never fall back |
+| 8 | number of records |
+| 9-253 | records, back to back; the rest zero |
+| 254-255 | checksum: the sum of bytes 0-253, low 16 bits, little-endian |
+
+A record: x (u16), y (u8), width (u8, 1-255), height (u8, 1-170), ink and paper (u16
+RGB565 each, little-endian like GIF pixels), then width x height bits, row after row, the
+first pixel in the top bit, no padding between rows; 1 = ink, 0 = paper. x + width ≤ 320
+and y + height ≤ 170. A 5x8 cell is a 14-byte record; k neighbouring cells with the same
+two colours are 9 + 5k bytes.
+
+- **Checks first.** The firmware checks the whole frame (magic, checksum, fallback mode,
+  every record inside the screen and inside the frame) and draws nothing from a frame that
+  fails. It answers every `B0` with 4 bytes: `B0`, status (0 accepted, 1 busy: the previous
+  frame is not drawn yet, 2 not in the drawing mode, 3 malformed), the sequence number, and
+  the number of frames rejected since start-up, mod 256.
+- **The drawing mode is raw mode 9** (tool mode 8), selected with the ordinary `E5 09` and
+  left with any other E5. It has no handler in F1.4 or F1.5, so the firmware draws
+  nothing in it by itself. The I2C interrupt only checks and copies a frame; the main loop
+  draws it at its next 1 ms tick, so the LCD keeps a single user.
+- **The keep-alive.** If no frame is accepted for byte 7's seconds, the firmware selects
+  byte 6's mode by itself, with the same RAM stores as E5. A killed or crashed host then
+  leaves the GIF, not a frozen picture.
+- **Saving.** E5 never saves the mode. AA, F1, F2 END, an upload abort or rollback, and
+  the end of an upload's erase save whatever mode is on, raw mode 9 included. After a
+  restart a saved raw mode 9 shows a still screen, with no keep-alive, until `aorus-lcd mode 5`.
+- **The mark.** D6 reply byte 3 is `B0` instead of `02`; the version stays 1.5.
+  `protocol.supports_drawing` reads it, `status` prints "with the drawing command", and
+  `lcd_recover.py` checks it after a write. Whether Gigabyte's Windows tools read that byte
+  is not known.
+- **The demo mode is gone.** The new code sits where the hidden demo mode (`0x77`) was;
+  `0x77` now does nothing.
+
+### The host side
+
+`HostDrawing` in `aorus_lcd/drawing.py` draws 64x21 cells:
+
+- **Start.** D6 must carry the mark. DE gives the mode to return to (the GIF if the panel
+  is in a mode E5 cannot select, such as its boot mode). `E5 09` selects the drawing mode
+  (raw mode 9). Then 0.3 s for the firmware's one screen fill, and one empty frame gives
+  the starting rejected count.
+- **Each update.** The frames for the cells that changed (all cells and the two spare pixel
+  rows the first time and after any trouble), 2 ms apart; then a read of the last frame's
+  reply; then one empty frame, all under the bus lock. The closing write is there because
+  the panel resets its bus about a second after a read that no write followed. Changed
+  cells go out as runs of neighbouring cells with the same colours, up to 47 cells a record.
+- **Trouble.** A rejected frame means a full repaint next time. A bus error, or a reply
+  out of step (which counts as one), means a 1.5 s pause first, so that the panel drops
+  a broken frame. After that, and after status 2 (the panel left raw mode 9: a restart,
+  the fallback, another program), the drawing mode is selected again and everything is
+  repainted. It gives up after 30 s in which no update worked.
+- **Keep-alive.** Every frame names the earlier mode as fallback and a keep-alive of five
+  update intervals, at least 10 s (`btop.keepalive_seconds`).
+- **No bootloader-entry bytes.** No frame may contain `01 81 FE 7E`. The panel copies every
+  byte it receives into a small ring and reboots into its bootloader when the ring starts
+  with them (uploads refuse them for the same reason, section 5). A record whose frame
+  would contain them is sent in a disguise that draws the same picture (ink and paper
+  swapped with the pixels inverted, or the lowest blue bit flipped), on its own, or split
+  into cells.
+- **Sequence numbers** come from 0x12-0x3F, where no byte is an opcode, in case a frame is
+  ever read five bytes late after lost bytes.
+
+`aorus_lcd/btop.py`, `terminal.py` and `cells.py` turn btop into cells:
+
+- btop runs in a pseudo-terminal with a throwaway config (`XDG_CONFIG_HOME` in a temporary
+  directory): `shown_boxes = "cpu"`, `show_coretemp = False` (without it btop draws no core
+  list at this size), `update_ms` = the interval, and any `--set` lines.
+- The default layout, `cropped`, runs btop in a 66x23 terminal and shows its cells (1, 1)
+  to (64, 21): the CPU box without its outer frame and labels. `whole` shows a 64x21
+  terminal as it is.
+- btop ends every repaint with `ESC [ ? 2026 l`. That marks a complete repaint; when several
+  are waiting, only the latest is drawn.
+- The grid is 64x21 cells of 5x8 pixels: 320x168, with one spare pixel row above and below.
+  Letters come from the X11 font `5x8-ISO8859-1`; braille dots, box lines, bars, squares
+  and triangles are drawn in code so that they join up.
+- `local/btop_preview.py` draws the same picture into a PNG without the panel; `--measure`
+  counts the changed cells and frames per update.
+
+The command, `aorus-lcd btop`:
+
+- Ctrl+C or SIGTERM stops it between two updates (it asks at least once a second), then
+  the earlier mode is put back. A failure after the mode change puts it back too.
+- **One at a time.** A single-instance guard, an abstract Unix socket named
+  `aorus-lcd-btop` that the kernel frees however the process ends, makes a second run stop
+  at once with "aorus-lcd btop is already running".
+- `--pid-file` writes the process id for a detached run. btop gets 2 s to end after
+  SIGTERM, then SIGKILL.
+
+### Numbers
+
+Measured offline with `local/btop_preview.py --measure`: 20 s, updates every 500 ms, 12 CPU
+threads kept busy.
+
+| Layout | Full repaint | Changed cells per update: median, most | Frames per update: median, most |
+|---|---|---|---|
+| `cropped` (the default) | 31 frames | 88, 1,214 | 4, 34 |
+| `whole` | 32 frames | 77, 926 | 4, 28 |
+
+A 256-byte frame takes at least 5.8 ms on the wire at 400 kHz. The time per update on the
+panel has not been measured; the default interval of 1000 ms should leave room for a
+full repaint.
+
+### On the real panel, and the tests
+
+- 2026-11-29: `f15-btop` was written over `f15-gif16` (7,297 of 7,297 bus writes, every
+  bootloader reply `01 5a fe a5`; afterwards version 1.5 with the drawing mark). `mode 5`
+  brought the GIF back. The owner ran `aorus-lcd btop --log-updates` and confirmed by eye
+  that it works; no log or timings were kept.
+- Not tried on the panel: the keep-alive fallback, the time per update, and writing
+  `f15-gif16` back over `f15-btop`.
+- Tests: `tests/test_drawing.py` (frames, packing, the bootloader-entry bytes, the session
+  against a fake panel in `tests/drawing_fakes.py` that implements `B0` independently of
+  the host code), `tests/test_btop.py` (terminal, glyphs, layouts, settings, a stand-in
+  btop, the whole command against the fake panel) and `tests/test_btop_end_to_end.py` (the
+  host's frames through the `f15-btop` image in the emulator: the emulated screen must
+  match, pixel for pixel, and the panel must fall back when the frames stop).
+
+### Rules near a real panel
+
+On top of section 1:
+
+- `aorus-lcd btop` sends to the panel: ask before running it. Writing `f15-btop`, or
+  `f15-gif16` back over it, is a firmware write: ask, naming the image.
+- While it runs, nothing else selects a mode, uploads or saves settings: not the service
+  (`apply`, `daemon`), not `mode`, not an upload. They would fight over the mode, and a
+  save stores raw mode 9.
+- Stop it with Ctrl+C or SIGTERM. `kill -9` leaves the panel in raw mode 9 until the
+  keep-alive runs out; use it only to test the fallback.
+- A panel stuck on a still screen comes back with `python3 -m aorus_lcd mode 5`.
+
+## 9. Known problems and open questions
 
 - After an upload that stopped between its last chunk and `F2` end, both bank flags stay 1,
   and every two-pass upload of about 26 sectors or fewer then fails with "no erase in
@@ -222,17 +383,24 @@ The full procedure for people is `docs/long-gifs-on-stealth-ice.md`.
   (`opus4_fix_prototype.py`): in that state the erase-pass `F1` declares 51 sectors.
 - `FakeLcd14` in `tests/test_panel_daemon.py` flags the new bank at every `F1`; the firmware
   flags both banks when an erase ends, in GIF mode only.
-- `lcd_recover.py` does not refuse `f14-erase-test` on a panel that does not report 1.4, or
-  `f15-gif16` on one that does not report 1.6.
+- `lcd_recover.py` does not refuse `f14-erase-test` on a panel that does not report 1.4,
+  `f15-gif16` on one that does not report 1.6, or `f15-btop` on one that does not run
+  `f15-gif16`.
+- On `f15-btop`, three things have not been tried on the panel: the keep-alive fallback,
+  the time per update (so the shortest safe interval), and writing `f15-gif16` back.
 - Real frame time on the panel was never measured.
 - Bootloader behaviour (CRC check, erase range, commands in the middle of a write) is unknown.
 - Whether the GIF flash chip is exactly 32 MB is not known; it does not limit uploads.
 
-## 9. Records
+## 10. Records
 
-- `local/*.log` and `local/*.out` are the record of every run on the real panel. Readers'
-  runs append to the same logs.
+- `local/*.log` and `local/*.out` are the record of the runs on the real panel up to
+  2026-11-26. Readers' runs append to the same logs. The `f15-btop` write and the btop run
+  of 2026-11-29 are summarised in section 8; their logs are not in this repository.
 - `re/review/*.md` are review reports as written. They cite `handoff.md`, a working note
   that is not in this repository, and files that are not shipped (`re/README.md`).
+  `re/review/btop/REVIEW.md` cites `btop.md`, the working note of the btop work, which is
+  not included either; what it says that matters is in section 8 and in
+  `re/patch/README.md`.
 - The reverse engineering, the patch and these documents were written by AI agents
   (Claude Code) for the card's owner, who approved every firmware write.

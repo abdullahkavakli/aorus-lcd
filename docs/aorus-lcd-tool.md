@@ -47,6 +47,7 @@ The rest of this page writes commands as `aorus-lcd`. That command exists inside
 | `gui` | open the web UI (starts the service in the foreground if it is not running) |
 | `apply`, `daemon` | apply a config once, or run the service (with the web UI) |
 | `query HEX` | send a read command (`de`, `df`, `d6`, `eb 02` ...) and print the 4-byte reply |
+| `btop [--interval MS] [--layout cropped\|whole] [--set NAME=VALUE] [--log-updates] [--pid-file PATH]` | live btop (its CPU box) on the screen; Ctrl+C puts the earlier mode back. Only on a STEALTH ICE with the patched firmware `f15-btop`, below |
 | `firmware extract/boot/flash` | bootloader recovery for the MASTER card, below. Not for the STEALTH ICE |
 
 The content commands (`logo`, `image`, `gif`, `text`) also take `--preview out.png` to render
@@ -68,6 +69,33 @@ identical frames (a one-frame GIF leaves the panel on a garbled "Loading" screen
 Gigabyte's separate image/text framebuffers are unreliable on firmware 1.3 (a raw upload
 can complete and draw nothing) and cannot take compressed data, so a still logo uploads in
 ~3 s instead of ~12 s.
+
+## Live btop (STEALTH ICE with `f15-btop` only)
+
+`btop` runs [btop](https://github.com/aristocratos/btop) in a hidden terminal and draws its
+CPU box on the screen after every update. It needs the patched firmware `f15-btop` and
+stops at once on any other; `status` shows that firmware as `firmware 1.5 with the drawing
+command (f15-btop)`. How to get there, and what was tested:
+[btop on the side screen](btop-on-the-side-screen.md).
+
+```bash
+aorus-lcd btop                          # Ctrl+C stops it and brings the earlier mode back
+aorus-lcd btop --interval 2000 --layout whole
+```
+
+| Option | Default | What it does |
+|---|---|---|
+| `--interval MS` | 1000 | btop's update interval; at least 100 |
+| `--layout cropped\|whole` | `cropped` | `cropped`: the CPU box without btop's outer frame and its labels; `whole`: btop's whole 64x21 terminal |
+| `--set NAME=VALUE` | | one more line for btop's settings file, for example `--set color_theme='"TTY"'`; repeatable |
+| `--log-updates` | off | log every update with its frames and time |
+| `--pid-file PATH` | none | write the process id to PATH while it runs, for a run in the background |
+
+btop runs with a throwaway settings file, so your own btop settings are neither read nor
+changed. Only one `btop` runs at a time. While it runs, do not run the service, `apply`,
+`mode` or an upload: they would fight over the screen's mode. If the program is killed, the
+screen should go back to its earlier mode by itself after 10 seconds (five intervals, at
+least 10 s); so far that was seen in the emulator only.
 
 ## Web UI
 

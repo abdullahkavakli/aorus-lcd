@@ -69,7 +69,7 @@ PYTHONPATH=tools python3 -m pytest -q tests
 ```
 
 Python 3.11 or newer with Pillow, and the NVIDIA driver. The tests talk to a fake panel
-only. Before the firmware images are in place: 101 passed, 18 skipped. Run everything from
+only. Before the firmware images are in place: 144 passed, 25 skipped. Run everything from
 this checkout; do not install another copy of `aorus-lcd` beside it.
 
 ## 1. Look at the panel
@@ -90,13 +90,13 @@ On this card it prints `[1458:41b5] ... (not a verified card)` and
 
 ## 2. Get the firmware and build the patched images
 
-Follow `firmware/README.md`. Afterwards the tests give 118 passed, 1 skipped, and
+Follow `firmware/README.md`. Afterwards the tests give 168 passed, 1 skipped, and
 
 ```
 cd local && python3 -I lcd_recover.py check; cd ..
 ```
 
-prints `sha256 ok` for five images, `the firmware is running (0x61 answers)` and the
+prints `sha256 ok` for six images, `the firmware is running (0x61 answers)` and the
 panel's status. `check` sends pings and read queries only.
 
 ## 3. Rehearsal: the official F1.4 over itself

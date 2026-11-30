@@ -86,6 +86,22 @@ All commands, the web page and the boot service: [tool reference](docs/aorus-lcd
 3. Turn your video into a GIF: [media/README.md](media/README.md).
 4. See how it went with Bad Apple!!: [case study](docs/case-study-bad-apple.md).
 
+## Live btop on the side screen
+
+![btop's CPU box as aorus-lcd draws it for the 320x170 side screen of the AORUS RTX 5090 STEALTH ICE, enlarged four times](media/btop_preview/cpu_cropped@4x.png)
+
+On the STEALTH ICE the side screen can also show [btop](https://github.com/aristocratos/btop)
+live: its CPU box, with the load of every CPU thread, the CPU and GPU load and their
+temperatures, redrawn about once a second. This needs one more small firmware change on
+top of the long-GIF one: a command that draws straight on the screen, without writing to
+its flash memory. It runs on one card. A few things have not been tried there yet; the guide
+lists them.
+
+*The picture was made on a computer with the same drawing code; it is not a photo of
+the screen.*
+
+How to set it up: [btop on the side screen](docs/btop-on-the-side-screen.md).
+
 ## Frequently asked questions
 
 **How do I change the GIF on my AORUS RTX 5090 side screen on Linux?**
@@ -109,6 +125,13 @@ frames per second. Fewer frames per second fit more minutes, but below 10 per se
 motion is no longer smooth. Grey or detailed video fits less. The longest tried so far
 is 3 minutes 38 seconds. Each frame can last at most 255 ms.
 
+**Can I show btop or live CPU usage on the AORUS GPU's LCD?**
+On the STEALTH ICE, yes: `aorus-lcd btop` shows btop's CPU box live, about once a second.
+It needs one more firmware change on top of the long-GIF one. See
+[btop on the side screen](docs/btop-on-the-side-screen.md). The stock firmware can only
+show its own stat screens or what is uploaded to the screen's flash memory, which is too
+slow for live text.
+
 **Is Gigabyte's firmware included?**
 No. You download it from Gigabyte's support page. [firmware/README.md](firmware/README.md)
 explains where and how.
@@ -126,7 +149,7 @@ in the tool reference, and "When something goes wrong" in the
 **Who made this?**
 The original tool is [c-drew/gigabyte-aorus-lcd-linux](https://github.com/c-drew/gigabyte-aorus-lcd-linux).
 The STEALTH ICE work was done by AI agents (Claude Code) for the card's owner, who approved
-every firmware change and checked every result on the screen.
+every firmware change and checked the results on the screen.
 
 ## Documentation
 
@@ -135,10 +158,11 @@ every firmware change and checked every result on the screen.
 | [Tool reference](docs/aorus-lcd-tool.md) | All commands, the web page, RGB lighting, the boot service, black screen recovery |
 | [Long GIFs on the STEALTH ICE](docs/long-gifs-on-stealth-ice.md) | Step-by-step guide to the firmware change and long uploads |
 | [Case study: Bad Apple!!](docs/case-study-bad-apple.md) | From a video file to 2,137 frames on the side screen |
+| [btop on the side screen](docs/btop-on-the-side-screen.md) | Live btop on the STEALTH ICE: the second firmware change, how to run it, what was tested |
 | [Getting the firmware](firmware/README.md) | Where to download Gigabyte's firmware and how to build the patched version |
 | [Making a GIF from a video](media/README.md) | ffmpeg and the GIF builder |
 | [AGENTS.md](AGENTS.md) | Technical details: how the screen, the uploads and the firmware change work, and rules for AI agents |
-| [The firmware change in detail](re/patch/README.md) | What the patch changes, how it was tested, what is not proven |
+| [The firmware change in detail](re/patch/README.md) | What the patches change, how they were tested, what is not proven |
 
 ## Credits
 
